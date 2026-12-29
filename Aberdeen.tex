@@ -1,0 +1,297 @@
+\documentclass[12pt,a4paper]{article}
+
+% Language setting
+\usepackage[british]{babel}
+
+% Set page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+
+%----------- APA style references & citations (starting) ---
+% Useful packages
+%\usepackage[natbibapa]{apacite} % APA-style citations.
+
+\usepackage[style=apa, backend=biber]{biblatex} % APA 7th edition style citations using biblatex
+\addbibresource{references.bib} % Your .bib file
+
+
+% Formatting DOI in APA-7 style
+%\renewcommand{\doiprefix}{https://doi.org/}
+\usepackage{booktabs} % Für professionelle Linien
+\usepackage{tabularx} % Für automatische Zeilenumbrüche
+\usepackage[flushleft]{threeparttable} % Korrektur von sevenparttable
+\usepackage{ragged2e} % Für besseren Textfluss in engen Spalten
+% Add additional APA 7th edition requirements
+\DeclareLanguageMapping{british}{british-apa} % Set language mapping
+\DeclareFieldFormat[article]{volume}{\apanum{#1}} % Format volume number
+
+% Modify 'and' to '&' in the bibliography
+\renewcommand*{\finalnamedelim}{%
+  \ifnumgreater{\value{liststop}}{2}{\finalandcomma}{}%
+  \addspace\&\space}
+  
+%----------- APA style references & citations (ending) ---
+
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{hyperref}
+%\usepackage{orcidlink}
+\usepackage[title]{appendix}
+\usepackage{mathrsfs}
+\usepackage{amsfonts}
+\usepackage{booktabs} % For \toprule, \midrule, \botrule
+\usepackage{caption}  % For \caption
+\usepackage{threeparttable} % For table footnotes
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{chngcntr}
+\usepackage{booktabs}
+\usepackage{lipsum}
+\usepackage{subcaption}
+\usepackage{authblk}
+\usepackage[T1]{fontenc}    % Font encoding
+\usepackage{csquotes}       % Include csquotes
+\usepackage{diagbox}
+\usepackage{comment}
+\usepackage{url}
+\usepackage{lmodern}
+\usepackage{pifont}
+\usepackage[justification=raggedright, singlelinecheck=false]{caption}
+\usepackage{helvet}  % Load Helvetica (Arial-like)
+\usepackage{lmodern}  % Ensures default LaTeX font is available
+
+% Customize line spacing
+\usepackage{setspace}
+\onehalfspacing % 1.5 line spacing
+
+% Redefine section and subsection numbering format
+\usepackage{titlesec}
+\titleformat{\section} % Redefine section numbering format
+  {\normalfont\Large\bfseries}{\thesection.}{1em}{}
+  
+% Customize line numbering format to right-align line numbers
+%\usepackage{lineno} % Add the lineno package
+%\renewcommand\linenumberfont{\normalfont\scriptsize\sffamily\color{blue}}
+%\rightlinenumbers % Right-align line numbers
+
+%\linenumbers % Enable line numbering
+
+% Define a new command for the fourth-level title.
+\newcommand{\subsubsubsection}[1]{%
+  \vspace{\baselineskip}% Add some space
+  \noindent\textbf{#1\\}\quad% Adjust formatting as needed
+}
+% Change the position of the table caption above the table
+\usepackage{float}   % for customizing caption position
+\usepackage{caption}
+\captionsetup[table]{position=top} % caption position for tables
+
+% Define the unnumbered list
+\makeatletter
+\newenvironment{unlist}{%
+  \begin{list}{}{%
+    \setlength{\labelwidth}{0pt}%
+    \setlength{\labelsep}{0pt}%
+    \setlength{\leftmargin}{2em}%
+    \setlength{\itemindent}{-2em}%
+    \setlength{\topsep}{\medskipamount}%
+    \setlength{\itemsep}{3pt}%
+  }%
+}{%
+  \end{list}%
+}
+\makeatother
+
+% Suppress the warning about \@parboxrestore
+\pdfsuppresswarningpagegroup=1
+
+\date{}  % Remove date
+
+
+\begin{document}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+% Aberdeen Port Infrastructure — Research Results
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\section{Port of Aberdeen: Infrastructure Capacity Assessment}
+
+The Port of Aberdeen is Scotland's largest port by berthage and one of the busiest in the United Kingdom, with over 7{,}000 vessel calls in 2023 . Following the \pounds420~million South Harbour expansion completed in September 2023, the port now offers 7{,}600~m of quayside, including 2{,}800~m of deepwater berths with a maximum depth of 14.8~m~MHWS . The port serves primarily the offshore energy sector (oil \& gas, renewables, decommissioning), ferry services to Orkney and Shetland (NorthLink), cargo, and an expanding cruise segment (60 calls in 2024) .
+
+\subsection{Structural Port Parameters}
+
+Table~\ref{tab:aberdeen_structure} summarises the physical infrastructure as of 2025.
+
+\begin{table}[htbp]
+\centering
+\caption{Port of Aberdeen: structural infrastructure parameters (2025).}
+\label{tab:aberdeen_structure}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} \\
+\midrule
+Port estate area & 692 & acres (280~ha) & \\
+Total quay length & 7{,}600 & m & \\
+Deepwater berths & 2{,}800 & m & \\
+Max.\ draught (South Harbour) & 14.8 & m MHWS & \\
+Max.\ vessel length & 300 & m & \\
+Warehousing & 50{,}000 & m$^2$ & \\
+Heavy lift capacity & 140 & t/m$^2$ & \\
+Dry dock dimensions & $112 \times 21 \times 6.5$ & m & \\
+Vessel calls (2023) & $>$7{,}000 & calls/yr & \\
+Vessel calls (2016) & 6{,}438 & calls/yr & \\
+Renewables vessels (2023) & $>$700 & calls/yr & \\
+Cruise calls (2024) & $\sim$60 & calls/yr & \\
+Annual turnover (2023) & 36 & M\pounds & \\
+South Harbour investment & 420 & M\pounds & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The South Harbour expansion added four new quays: Balmoral Quay (300~m), Dunnottar Quay (400~m), Crathes Quay (175~m), and Castlegate Quay (540~m), totalling 1{,}415~m of new deepwater berthage .
+
+\subsubsection{Energy Infrastructure: Shore Power}
+
+Port of Aberdeen operates Scotland's largest commercial shore power system, commissioned in 2025 as part of the \pounds4~million ZEVI-funded ``Shore Power in Operation'' demonstrator project . Table~\ref{tab:aberdeen_shorepower} details the installed capacity.
+
+\begin{table}[htbp]
+\centering
+\caption{Shore power infrastructure at Port of Aberdeen (2025).portofaberdeen.co.uk}
+\label{tab:aberdeen_shorepower}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Location} & \textbf{Capacity} & \textbf{Berths} & \textbf{Plugs}  \\
+\midrule
+Albert Quay (Berths 1--5) & {4~MVA} & {8} & {5}  \\
+Mearns Quay (Berths 1--3) &{4~MVA} & {8} & {5} \\
+Regent Quay (Berths 3--4) & 500~kVA & 2 & 1 & \\
+\midrule
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each connection point provides a maximum of 350~A at 230--690~V and 50 or 60~Hz . The system, installed by PowerCon (Denmark), is expected to reduce CO$_2$ emissions by over 60{,}000~tonnes of CO$_2$-equivalent over 20~years . Prior to this installation, documented that the existing harbour grid infrastructure could not accommodate an additional 10~MVA of demand without a new 33/11~kV substation (estimated cost: \pounds1{,}056{,}000).
+
+\subsubsection{Fuel Storage and Bunkering: Marine Gas Oil}
+
+Aberdeen's bunkering infrastructure is exclusively based on marine gas oil (MGO). Two operators maintain physical fuel storage within the port estate, as detailed in Table~\ref{tab:aberdeen_mgo}.
+
+\begin{table}[htbp]
+\centering
+\caption{MGO storage and bunkering infrastructure at Port of Aberdeen (2025).}
+\label{tab:aberdeen_mgo}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Facility} & \textbf{Location} & \textbf{Capacity} & \textbf{Delivery} \\
+\midrule
+Peterson tanks (original) & Pocra Quay (North) & $\sim$7{,}000~m$^3$ & Ex-pipe & \\
+Peterson new tank (2019) & Torry Marine Base (South) & 4{,}000~m$^3$ & Ex-pipe, ex-rack & \\
+\midrule
+\textbf{Peterson total} & & \textbf{11{,}000~m$^3$} & & \\
+\midrule
+Geos Group stock & Torry Marine Base & 4{,}000~MT & Road delivery & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The total MGO storage capacity of 11{,}000~m$^3$ equates to approximately 9{,}350~tonnes (at $\rho_{\mathrm{MGO}} = 0.85$~t/m$^3$) or an energy equivalent of 111~GWh ($= 11{,}000 \times 0.85 \times 11.9$~MWh/t). Bunkering is available ex-pipe at Pocra, Clipper, Duthies, and Waterloo quays, as well as by road delivery throughout Scotland . The investment in the 2019 tank expansion was \pounds3~million .
+
+\subsection{Alternative Fuels: LNG, Ammonia, Methanol, E-Fuels}
+
+As of 2025, the Port of Aberdeen has \textbf{no infrastructure} for any alternative marine fuel. Table~\ref{tab:aberdeen_altfuel} summarises the verified status.
+
+\begin{table}[htbp]
+\centering
+\caption{Alternative fuel infrastructure at Port of Aberdeen (2025). All entries are verified absences, not estimates.}
+\label{tab:aberdeen_altfuel}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Fuel} & \textbf{Bunkering} & \textbf{Storage} & \textbf{Status / Evidence} \\
+\midrule
+LNG & None & None & Not listed in DNV AFI or WPCI databases; \\
+ & & & nearest LNG terminal: Peterhead (60~km) \\
+Ammonia (NH$_3$) & None & None & No handling infrastructure; Port Zero study \\
+ & & & explored H$_2$ feasibility but not NH$_3$ \\
+Methanol & None & None & ZEVI eCSOV project includes methanol \\
+ & & & vessel retrofit but no shore-side infra \\
+E-fuel / synfuel & None & None & 53\% of port vehicles are now electric and \\
+ & & & eight electric vehicle (EV) chargers have been \\
+ & & & installed across the port estate. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Energy Demand at Berth}
+
+ provide detailed energy demand data for vessels berthing in Aberdeen's Air Quality Management Area (AQMA), reproduced in Table~\ref{tab:aberdeen_demand}.
+
+\begin{table}[htbp]
+\centering
+\caption{Vessel energy demand at berth in Aberdeen's AQMA.}
+\label{tab:aberdeen_demand}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Vessel category} & \textbf{Hoteling power} & \textbf{Ann. energy} & \textbf{Calls/yr} & \textbf{Avg. berth time} \\
+\midrule
+NorthLink ferries (2 vessels) & 488.8~kW & 2{,}055~MWh & 358 & 11.8~h \\
+All OSVs (272 vessels, 2010) & 102.6~kW (avg.) & 6{,}971~MWh & --- & 177.9~h (avg.) \\
+OSVs -- Maersk class (max.) & 378~kW & --- & --- & --- \\
+Top 21 identified OSVs & 101.27~kW (avg.) & 3{,}751~MWh & 1{,}257 & 28.75~h \\
+\midrule
+\textbf{Total AQMA} & & \textbf{$\sim$9{,}026~MWh/yr} & & \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{LP Model Parameterisation}
+
+Based on the above data, the following parameters are entered for Aberdeen in the optimisation model:
+
+\begin{table}[htbp]
+\centering
+\caption{LP model input parameters for Port of Aberdeen (base year 2025). All values from verified sources; no estimates.}
+\label{tab:aberdeen_lp}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Model parameter} & \textbf{MGO} & \textbf{LNG} & \textbf{NH$_3$} & \textbf{MeOH} & \textbf{E-fuel} \\
+\midrule
+$Q^{\mathrm{infr}}_{\mathrm{bunkering}}$ [MW] & $\sim$1.6$^a$ & 0 & 0 & 0 & 0 \\
+$Q^{\mathrm{infr}}_{\mathrm{storage}}$ [MWh] & 111{,}265$^b$ & 0 & 0 & 0 & 0 \\
+$Q^{\mathrm{infr}}_{\mathrm{storage}}$ [m$^3$] & 11{,}000$^c$ & 0 & 0 & 0 & 0 \\
+$P_{\mathrm{grid,max}}$ [MVA] & \multicolumn{5}{c}{4.5 (installed shore power) / $\sim$10 (grid limit)$^d$} \\
+$s_{y_0}$ [MWh/yr] & 9{,}026$^e$ & 0 & 0 & 0 & 0 \\
+$C^{\mathrm{CAPEX}}_{\mathrm{OPS}}$ [\pounds] & \multicolumn{5}{c}{4{,}000{,}000$^f$} \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+{\footnotesize
+$^a$ Derived: 7{,}000~calls $\times$ 102.6~kW $\times$ 29~h / (8{,}760~h $\times$ 0.15) $\approx$ 1.6~MW .\\
+$^b$ Energy equivalent: 11{,}000~m$^3$ $\times$ 0.85~t/m$^3$ $\times$ 11.9~MWh/t = 111{,}265~MWh.\\
+$^c$ Peterson total MGO capacity .\\
+$^d$ Existing grid cannot support additional 10~MVA .\\
+$^e$ Total AQMA demand, Tables~2--3.\\
+$^f$ ZEVI shore power project .
+}
+\end{table}
+
+The key constraint for Aberdeen in the LP model is the \textbf{grid capacity} ($P_{\mathrm{grid,max}} \approx 10$~MVA), which limits the scope for electrification (shore power expansion, electrolysis) without major grid reinforcement. Any investment in alternative fuel infrastructure (LNG, NH$_3$, methanol, e-fuel) must be modelled as \textbf{greenfield investment} via the decision variable $q^{+}_{y,t,l,e}$, as no existing capacity exists for these fuel types. The paper mentioned the prices for fuels as follows: For Ferry bert - 202,664 pound, the average for one ferry is 101,332 pound, for all OSVs its 691,526 pound, for the 21 OSVs ist 367,048 and the average for one OSV is 17,477 pound.
+The total cost of electricity are 98,647 pound for ferry berth,  49,324 pound for average for one ferry,  334,594 pound for all OSVs and for the 21 OSVs 178,33 pound and for one OSV 7,926 pound.
+OPS: These frequent-visit vessels are Multi-Purpose Supply Vessels (MPSVs) which on average are 
+expected to use \textbf{250kW of power, with a peak draw of 650kW.} The system is designed for a 
+maximum of 870kW at each berth
+28 port estate sites were switched to 100\% renewable electricity in June 2024
+
+% ═══════════════════════════════════════════════════════════════════════════════
+Sources:
+Innes and Monios (2018)  DOI: 10.1016/j.trd.2018.02.004
+Port of Aberdeen “Shore Power in Operation” Project -The University of Manchester Research
+
+\end{document}

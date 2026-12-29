@@ -1,0 +1,496 @@
+\documentclass[12pt,a4paper]{article}
+
+% Language setting
+\usepackage[british]{babel}
+
+% Set page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+\usepackage{textcomp} 
+%----------- APA style references & citations (starting) ---
+% Useful packages
+%\usepackage[natbibapa]{apacite} % APA-style citations.
+
+\usepackage[style=apa, backend=biber]{biblatex} % APA 7th edition style citations using biblatex
+\addbibresource{references.bib} % Your .bib file
+
+% Formatting DOI in APA-7 style
+%\renewcommand{\doiprefix}{https://doi.org/}
+\usepackage{booktabs} % Für professionelle Linien
+\usepackage{tabularx} % Für automatische Zeilenumbrüche
+\usepackage[flushleft]{threeparttable} % Korrektur von sevenparttable
+\usepackage{ragged2e} % Für besseren Textfluss in engen Spalten
+% Add additional APA 7th edition requirements
+\DeclareLanguageMapping{british}{british-apa} % Set language mapping
+\DeclareFieldFormat[article]{volume}{\apanum{#1}} % Format volume number
+
+% Modify 'and' to '&' in the bibliography
+\renewcommand*{\finalnamedelim}{%
+  \ifnumgreater{\value{liststop}}{2}{\finalandcomma}{}%
+  \addspace\&\space}
+  
+%----------- APA style references & citations (ending) ---
+
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{hyperref}
+%\usepackage{orcidlink}
+\usepackage[title]{appendix}
+\usepackage{mathrsfs}
+\usepackage{amsfonts}
+\usepackage{booktabs} % For \toprule, \midrule, \botrule
+\usepackage{caption}  % For \caption
+\usepackage{threeparttable} % For table footnotes
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{chngcntr}
+\usepackage{booktabs}
+\usepackage{lipsum}
+\usepackage{subcaption}
+\usepackage{authblk}
+\usepackage[T1]{fontenc}    % Font encoding
+\usepackage{csquotes}       % Include csquotes
+\usepackage{diagbox}
+\usepackage{comment}
+\usepackage{url}
+\usepackage{lmodern}
+\usepackage{pifont}
+\usepackage[justification=raggedright, singlelinecheck=false]{caption}
+\usepackage{helvet}  % Load Helvetica (Arial-like)
+\usepackage{lmodern}  % Ensures default LaTeX font is available
+
+% Customize line spacing
+\usepackage{setspace}
+\onehalfspacing % 1.5 line spacing
+
+% Redefine section and subsection numbering format
+\usepackage{titlesec}
+\titleformat{\section} % Redefine section numbering format
+  {\normalfont\Large\bfseries}{\thesection.}{1em}{}
+  
+% Customize line numbering format to right-align line numbers
+%\usepackage{lineno} % Add the lineno package
+%\renewcommand\linenumberfont{\normalfont\scriptsize\sffamily\color{blue}}
+%\rightlinenumbers % Right-align line numbers
+
+%\linenumbers % Enable line numbering
+
+% Define a new command for the fourth-level title.
+\newcommand{\subsubsubsection}[1]{%
+  \vspace{\baselineskip}% Add some space
+  \noindent\textbf{#1\\}\quad% Adjust formatting as needed
+}
+% Change the position of the table caption above the table
+\usepackage{float}   % for customizing caption position
+\usepackage{caption}
+\captionsetup[table]{position=top} % caption position for tables
+
+% Define the unnumbered list
+\makeatletter
+\newenvironment{unlist}{%
+  \begin{list}{}{%
+    \setlength{\labelwidth}{0pt}%
+    \setlength{\labelsep}{0pt}%
+    \setlength{\leftmargin}{2em}%
+    \setlength{\itemindent}{-2em}%
+    \setlength{\topsep}{\medskipamount}%
+    \setlength{\itemsep}{3pt}%
+  }%
+}{%
+  \end{list}%
+}
+\makeatother
+
+% Suppress the warning about \@parboxrestore
+\pdfsuppresswarningpagegroup=1
+
+\date{}  % Remove date
+\begin{document}
+
+\begin{center}
+{\large\bfseries Mathematical Model Formulation}\\[4pt]
+{\normalsize Maritime Optimization Model -- Decarbonization of North Sea Ports}\\[3pt]
+{\small Hannah Bennoui 12025303 \quad\textbar\quad \today}
+\end{center}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+% Mathematical Model Formulation
+% Maritime Optimization Model – Decarbonization of North Sea Ports
+% Method section for paper — based on MODEL_pyomo.py and spec v2.1
+% ═══════════════════════════════════════════════════════════════════════════════
+
+\section{Method: Mathematical Model Formulation}\label{sec:method}
+
+The decarbonisation pathway of the North Sea maritime fleet is formulate as a linear programme (LP) that minimises total discounted system cost over a multi-period planning horizon. The model simultaneously determines fleet investment and retirement decisions across four vessel classes, fuel technology choices, bunkering infrastructure expansion at each port, and energy procurement.
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\subsection{Sets and Indices}\label{sec:sets}
+
+\begin{table}[H]
+\centering
+\caption{Sets and indices used in the optimisation model.}
+\label{tab:sets}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Description} & \textbf{Definition} \\
+\midrule
+$y \in \mathcal{Y}$ & Planning periods & $\{2025, 2030, \ldots, 2060\}$ \\
+$a \in \mathcal{A}$ & Vessel age classes & $\{0, 1, \ldots, a_{\max}, a_{\max}+1\}$ \\
+$t \in \mathcal{T}$ & Propulsion technologies & \{MGO, LNG, ammonia, methanol, e-fuel\} \\
+$\mathcal{T}_{\mathrm{ren}} \subseteq \mathcal{T}$ & Renewable propulsion technologies & \{ammonia, methanol, e-fuel\} \\
+$v \in \mathcal{V}$ & Vessel classes & \{liquid bulk, dry bulk, container, specialised\} \\
+$r \in \mathcal{R}$ & Origin--destination route pairs & Intra-North-Sea shipping routes \\
+$e \in \mathcal{E}$ & North Sea ports & 20 ports across 7 countries \\
+$l \in \mathcal{L}_t$ & Infrastructure types for technology $t$ & Bunkering \& storage per fuel type \\
+$\mathcal{Y}_{\mathrm{exp}} \subseteq \mathcal{Y}$ & Investment years & $= \mathcal{Y}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The vessel class set $\mathcal{V}$ distinguishes liquid bulk carriers, dry bulk carriers, container ships, and specialised vessels (including RoRo and general cargo). Each vessel class serves its own cargo demand segment: a container vessel cannot satisfy liquid bulk transport demand. The infrastructure set $\mathcal{L}_t$ is technology-specific: MGO and e-fuel share liquid bunkering and tank storage infrastructure ($l \in \{\text{bunker\_liquid}, \text{storage\_TANK}\}$), while LNG, ammonia, and methanol each require dedicated bunkering and storage facilities. The maximum operating age is $a_{\max} = 25$~years; vessels reaching age $a_{\max}+1$ are compulsorily decommissioned (IOP Conf. Series: Materials Science and Engineering 95 (2015) 012067). Each planning period spans $\Delta = 5$~years.
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\subsection{Parameters}\label{sec:params}
+
+\subsubsection{Fleet and Technology Parameters}
+
+\begin{table}[H]
+\centering
+\caption{Fleet and technology parameters.}
+\label{tab:params_fleet}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Description} & \textbf{Unit} \\
+\midrule
+$c^{\mathrm{cap}}_{y,t}$ & Capital expenditure per vessel & \texteuro{}/vessel \\
+$v^{\mathrm{resi}}_{y,t}$ & Residual value at sale ($= 0.02 \times c^{\mathrm{cap}}_{y,t}$) & \texteuro{}/vessel \\
+$c^{\mathrm{fix}}_{y,t}$ & Fixed annual operational expenditure & \texteuro{}/vessel/yr \\
+$c^{\mathrm{fuel}}_{y,t}$ & Fuel cost (port-averaged, country-weighted) & \texteuro{}/kWh \\
+$\mathrm{trcap}_{v}$ & Transport capacity per vessel of class $v$ ($= W_v \times L^a$) & tkm/yr \\
+$\mathrm{trdem}_{y}$ & Aggregate transport demand & tkm/yr \\
+$D^{\mathrm{spec}}_{t}$ & Specific energy consumption per propulsion technology & MWh/km \\
+$W_v$ & Average payload per vessel of class $v$ & t \\
+$L^a$ & Annual sailing distance (constant across classes) & km/yr \\
+$\bar{L}_y$ & Freight-weighted average route length & km \\
+$n^{\mathrm{init}}_{a,v,t}$ & Initial fleet by age class, vessel class, and technology & vessels \\
+$a_{\max}$ & Maximum operating age & yr \\
+$i$ & Discount rate (WACC) & \% \\
+$F_{y,r}$ & Freight volume on route $r$ in year $y$ & t/yr \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+The transport capacity $\mathrm{trcap}_v$ is indexed by vessel class, reflecting the different payloads $W_v$ of each class, while the annual sailing distance $L^a$ is assumed constant across classes. Transport demand grows annually at rate $g = 1.5\%$:
+\begin{equation}\label{eq:freight_growth}
+    F_{y,r} = F_{y_0,r} \cdot (1 + g)^{y - y_0} \qquad \forall\; r \in \mathcal{R},\; y \in \mathcal{Y}
+\end{equation}
+
+Fuel costs $c^{\mathrm{fuel}}_{y,t}$ are defined per country and year for each technology, then port-averaged:
+\begin{equation}\label{eq:fuel_cost_avg}
+    c^{\mathrm{fuel}}_{y,t} = \frac{1}{|\mathcal{E}|} \sum_{e \in \mathcal{E}} c^{\mathrm{fuel}}_{y,t,e}
+\end{equation}
+where $c^{\mathrm{fuel}}_{y,t,e}$ is the technology-specific fuel price at port~$e$, determined by the country in which the port is located.
+
+\subsubsection{Energy and Infrastructure Parameters}
+Two carbon price scenarios are implemented: the GoRES pathway (30--1{,}000~\texteuro{}/tCO$_2$ over 2025--2050, reflecting aggressive renewable energy targets) and the NECP pathway (30--350~\texteuro{}/tCO$_2$, reflecting national energy and climate plans), with linear interpolation between waypoints.
+
+\begin{table}[H]
+\centering
+\caption{Energy and infrastructure parameters.}
+\label{tab:params_infra}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Description} & \textbf{Unit} \\
+\midrule
+$p^{\mathrm{carb}}_y$ & Carbon price (EU-ETS / FuelEU) & \texteuro{}/tCO$_2$ \\
+$\varepsilon_t$ & Scope-1 emission factor ($=0$ for $t \in \mathcal{T}_{\mathrm{ren}}$) & tCO$_2$/tkm \\
+$Q^{\mathrm{infr}}_{l,e}$ & Existing bunkering/storage capacity at port $e$ & MW \\
+$\gamma^{\mathrm{infr}}_l$ & Peak-to-annual utilisation ratio & -- \\
+$C^{\mathrm{CAPEX,infr}}_{l,y}$ & Infrastructure investment cost per unit capacity & \texteuro{}/MW \\
+$\omega_y$ & Emission reduction target (FuelEU Maritime pathway) & \% \\
+$\gamma_y$ & Mandatory renewable share of new vessel purchases & \%  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\subsection{Decision Variables}\label{sec:variables}
+
+\begin{table}[H]
+\centering
+\caption{Decision variables. All variables are non-negative and continuous (LP relaxation). The vessel class index $v$ ensures that fleet decisions are made independently for each cargo segment.}
+\label{tab:variables}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Description} & \textbf{Domain} \\
+\midrule
+$n^{\mathrm{buy}}_{a,y,v,t}$ & Vessels purchased (age $a$, year $y$, class $v$, technology $t$) & $\mathbb{Z}_{\geq 0}$ \\
+$n^{\mathrm{sell}}_{a,y,v,t}$ & Vessels sold / decommissioned & $\mathbb{Z}_{\geq 0}$ \\
+$n^{\mathrm{conv}}_{a,y,v,t}$ & Vessels retrofitted out of technology $t$ & $\mathbb{Z}_{\geq 0}$ \\
+$n^{\mathrm{retro}}_{a,y,v,t_f,t_t}$ & Retrofit flow from technology $t_f$ to $t_t$ & $\mathbb{Z}_{\geq 0}$ \\
+$n^{\mathrm{act}}_{a,y,v,t}$ & Active vessels in operation & $\mathbb{Z}_{\geq 0}$ \\
+$n^{\mathrm{pas}}_{a,y,v,t}$ & Passive vessels (reserve; do not age) & $\mathbb{Z}_{\geq 0}$ \\
+$n^{\mathrm{tot}}_{a,y,v,t}$ & Total fleet (active + passive) & $\mathbb{Z}_{\geq 0}$ \\
+$\mathrm{troper}_{y,v,t}$ & Transport operation by class $v$, technology $t$ in year $y$ & tkm/yr \\
+$s_{y,t,l,e}$ & Energy bunkered at port $e$ (infra type $l$, technology $t$) & MWh/yr \\
+$q^{+}_{y,t,l,e}$ & New infrastructure capacity added & MW \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+New vessels are purchased exclusively at age~$a = 0$. Retrofit flows are restricted to conversions from MGO to e-fuel or methanol ($t_f = \text{MGO}$, $t_t \in \{\text{e-fuel}, \text{methanol}\}$) for vessels with age $a \geq a_{\mathrm{retro}}^{\min}$. The energy variables $s_{y,t,l,e}$ and $q^{+}_{y,t,l,e}$ are not indexed by vessel class, since bunkering infrastructure serves all vessel classes using the same propulsion technology.
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\subsection{Objective Function}\label{sec:objective}
+
+The objective minimises total discounted system cost over the planning horizon:
+\begin{equation}\label{eq:E1}
+    \min\; z = \sum_{y \in \mathcal{Y}} \sum_{v \in \mathcal{V}} \sum_{t \in \mathcal{T}}
+    \frac{1}{(1+i)^{y-y_0}}
+    \Big[
+        \underbrace{\mathrm{Capex}_{y,v,t}}_{\text{(E2)}}
+        - \underbrace{\mathrm{Value}_{y,v,t}}_{\text{(E3)}}
+        + \underbrace{\mathrm{Opex}^{\mathrm{fix}}_{y,v,t}}_{\text{(E4)}}
+        + \underbrace{\mathrm{Opex}^{\mathrm{var}}_{y,v,t}}_{\text{(E5)}}
+        + \underbrace{\mathrm{Infra}_{y,t}}_{\text{(E6)}}
+    \Big]
+    \tag{E1}
+\end{equation}
+
+Note that the infrastructure term (E6) is indexed only by technology~$t$ (not by vessel class~$v$), since bunkering and storage facilities are shared across all vessel classes using the same fuel.
+
+\subsubsection{Fleet Investment and Residual Value}
+\begin{align}
+    \mathrm{Capex}_{y,v,t} &= \sum_{a \in \mathcal{A}} n^{\mathrm{buy}}_{a,y,v,t} \cdot c^{\mathrm{cap}}_{y,t}
+    \tag{E2}\label{eq:E2} \\[4pt]
+    \mathrm{Value}_{y,v,t} &= \sum_{a \in \mathcal{A}} n^{\mathrm{sell}}_{a,y,v,t} \cdot v^{\mathrm{resi}}_{y,t}
+    \tag{E3}\label{eq:E3}
+\end{align}
+where $v^{\mathrm{resi}}_{y,t} = 0.02 \cdot c^{\mathrm{cap}}_{y,t}$ represents a 2\% residual value upon sale. Vessel CAPEX $c^{\mathrm{cap}}_{y,t}$ depends on propulsion technology but is assumed equal across vessel classes.
+
+\subsubsection{Fixed Operational Expenditure}
+\begin{equation}\label{eq:E4}
+    \mathrm{Opex}^{\mathrm{fix}}_{y,v,t} = \sum_{a \in \mathcal{A}}
+    \bigl(n^{\mathrm{act}}_{a,y,v,t} + n^{\mathrm{pas}}_{a,y,v,t}\bigr) \cdot c^{\mathrm{fix}}_{y,t} \cdot \Delta
+    \tag{E4}
+\end{equation}
+
+Fixed operational costs (maintenance, insurance, crew) are incurred for all active and passive vessels, annualised over the period length $\Delta$.
+
+\subsubsection{Variable Costs: Fuel and Carbon Emissions}
+\begin{equation}\label{eq:E5}
+    \mathrm{Opex}^{\mathrm{var}}_{y,v,t} = \mathrm{troper}_{y,v,t} \cdot
+    \left(
+        \frac{D^{\mathrm{spec}}_t \cdot 10^3 \cdot c^{\mathrm{fuel}}_{y,t}}{W_v}
+        + \varepsilon_t \cdot p^{\mathrm{carb}}_y
+    \right) \cdot \Delta
+    \tag{E5}
+\end{equation}
+
+The fuel cost term converts from \euro{}/kWh to \euro{}/tkm using the specific energy consumption $D^{\mathrm{spec}}_t$~[MWh/km], the vessel class payload $W_v$~[t], and the kWh-to-MWh conversion factor ($\times 10^3$). The payload $W_v$ is vessel-class-specific, so fuel cost per tonne-kilometre differs between vessel classes even for the same propulsion technology. For renewable technologies ($t \in \mathcal{T}_{\mathrm{ren}}$), $\varepsilon_t = 0$ and no carbon cost accrues.
+
+\subsubsection{Infrastructure Investment}
+\begin{equation}\label{eq:E6}
+    \mathrm{Infra}_{y,t} = \sum_{l \in \mathcal{L}_t} \sum_{e \in \mathcal{E}}
+    C^{\mathrm{CAPEX,infr}}_{l} \cdot q^{+}_{y,t,l,e}
+    \tag{E6}
+\end{equation}
+
+Infrastructure investment is independent of vessel class: a methanol bunkering terminal serves all methanol-powered vessels regardless of whether they carry containers or liquid bulk.
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\subsection{Constraints}\label{sec:constraints}
+
+\subsubsection{Fleet Dynamics and Age Structure}
+
+The total fleet is partitioned into active and passive (reserve) vessels:
+\begin{equation}\label{eq:E7}
+    n^{\mathrm{tot}}_{a,y,v,t} = n^{\mathrm{act}}_{a,y,v,t} + n^{\mathrm{pas}}_{a,y,v,t}
+    \qquad \forall\; a,\; y,\; v,\; t
+    \tag{E7}
+\end{equation}
+
+The fleet balance tracks ageing, purchases, sales, and retrofits as a five-case piecewise relation. Passive vessels do not age between periods:
+
+\begin{equation}\label{eq:E8}
+n^{\mathrm{tot}}_{a,y,v,t} =
+\begin{cases}
+    n^{\mathrm{init}}_{a,v,t} + n^{\mathrm{buy}}_{a,y,v,t} - n^{\mathrm{sell}}_{a,y,v,t}
+    & a = 0,\; y = y_0 \\[6pt]
+    n^{\mathrm{init}}_{a,v,t} - n^{\mathrm{sell}}_{a,y,v,t}
+    & a \in \{1, \ldots, a_{\max}\},\; y = y_0 \\[6pt]
+    n^{\mathrm{buy}}_{a,y,v,t} + n^{\mathrm{pas}}_{a,y-\Delta,v,t}
+    & a = 0,\; y > y_0 \\[6pt]
+    \begin{aligned}[t]
+    & n^{\mathrm{act}}_{a-1,y-\Delta,v,t} + n^{\mathrm{pas}}_{a,y-\Delta,v,t} \\
+    & \quad - n^{\mathrm{sell}}_{a,y,v,t} - n^{\mathrm{conv}}_{a,y,v,t} + n^{\mathrm{retro,in}}_{a,y,v,t}
+    \end{aligned}
+    & a \in \{1, \ldots, a_{\max}\},\; y > y_0 \\[6pt]
+    n^{\mathrm{act}}_{a-1,y-\Delta,v,t} - n^{\mathrm{sell}}_{a,y,v,t}
+    & a = a_{\max}+1,\; y > y_0
+\end{cases}
+\tag{E8}
+\end{equation}
+
+The retrofit inflow term in Case~4 aggregates vessels converted \emph{into} technology~$t$ for a given vessel class:
+\begin{equation*}
+    n^{\mathrm{retro,in}}_{a,y,v,t} = \sum_{\substack{t_f \in \mathcal{T}:\\ (t_f,t) \in \mathcal{P}_{\mathrm{retro}}}} n^{\mathrm{retro}}_{a,y,v,t_f,t}
+\end{equation*}
+where $\mathcal{P}_{\mathrm{retro}} = \{(\text{MGO}, \text{e-fuel}),\; (\text{MGO}, \text{methanol}),(\text{MGO}, \text{ammonia})\}$ is the set of permitted retrofit transitions. Retrofits preserve the vessel class: a liquid bulk MGO vessel can only become a liquid bulk e-fuel vessel.
+
+Vessels reaching age $a_{\max}+1$ are compulsorily decommissioned:
+\begin{equation}\label{eq:E9}
+    n^{\mathrm{tot}}_{a_{\max}+1,\, y,\, v,\, t} = 0
+    \qquad \forall\; y > y_0,\; v \in \mathcal{V},\; t \in \mathcal{T}
+    \tag{E9}
+\end{equation}
+
+\subsubsection{Transport Demand Coverage}
+
+Transport operation by each vessel class and technology is determined by the active fleet:
+\begin{equation}\label{eq:E10}
+    \mathrm{troper}_{y,v,t} = \mathrm{trcap}_{v} \cdot \sum_{a \in \mathcal{A}} n^{\mathrm{act}}_{a,y,v,t}
+    \qquad \forall\; y,\; v,\; t
+    \tag{E10}
+\end{equation}
+where $\mathrm{trcap}_v = W_v \times L^a$ is the annual transport capacity of a single vessel of class~$v$.
+
+Aggregate transport demand is derived from freight flows and the freight-weighted average route length:
+\begin{equation}\label{eq:E11}
+    \mathrm{trdem}_y = F_y \cdot \bar{L}_y
+    \qquad \text{where}\;\; F_y = \sum_{r \in \mathcal{R}} F_{y,r},\quad
+    \bar{L}_y = \frac{\displaystyle\sum_{r \in \mathcal{R}} F_{y,r} \cdot L_r}{F_y}
+    \tag{E11}
+\end{equation}
+
+The active fleet must provide sufficient aggregate transport capacity:
+\begin{equation}\label{eq:E12}
+    \sum_{v \in \mathcal{V}} \sum_{t \in \mathcal{T}} \sum_{a \in \mathcal{A}}
+    n^{\mathrm{act}}_{a,y,v,t} \cdot \mathrm{trcap}_{v} \;\geq\; \mathrm{trdem}_y
+    \qquad \forall\; y \in \mathcal{Y}
+    \tag{E12}
+\end{equation}
+
+A minimum vessel count prevents demand satisfaction through unrealistically high utilisation:
+\begin{equation}\label{eq:E13}
+    \sum_{v \in \mathcal{V}} \sum_{t \in \mathcal{T}} \sum_{a \in \mathcal{A}} n^{\mathrm{act}}_{a,y,v,t}
+    \;\geq\; \frac{\bar{L}_y \cdot F_y}{\displaystyle\min_{v \in \mathcal{V}}\bigl\{W_v \cdot L^a\bigr\}}
+    \qquad \forall\; y \in \mathcal{Y}
+    \tag{E13}
+\end{equation}
+
+\subsubsection{Energy Balance}
+
+The total energy bunkered at all ports must equal the fleet's annual energy demand, summed across vessel classes for each technology:
+\begin{equation}\label{eq:E14}
+    \sum_{l \in \mathcal{L}_t} \sum_{e \in \mathcal{E}} s_{y,t,l,e}
+    = D^{\mathrm{spec}}_t \cdot L^a \cdot \sum_{v \in \mathcal{V}} \sum_{a \in \mathcal{A}} n^{\mathrm{act}}_{a,y,v,t}
+    \qquad \forall\; y \in \mathcal{Y},\; t \in \mathcal{T}
+    \tag{E14}
+\end{equation}
+
+The right-hand side aggregates over vessel classes because $D^{\mathrm{spec}}_t$ depends on propulsion technology, not vessel class. The product $D^{\mathrm{spec}}_t \cdot L^a$ yields annual fuel consumption per vessel in MWh/yr.
+
+\subsubsection{Port Infrastructure Sizing}
+
+Installed bunkering and storage capacity at each port---including cumulative new investment---must accommodate peak demand:
+\begin{equation}\label{eq:E15}
+    Q^{\mathrm{infr}}_{l,e} + \sum_{\substack{y' \in \mathcal{Y}_{\mathrm{exp}} \\ y' \leq y}}
+    q^{+}_{y',t,l,e}
+    \;\geq\; \frac{\gamma^{\mathrm{infr}}_l}{H} \cdot s_{y,t,l,e}
+    \qquad \forall\; y,\; (t,l),\; e
+    \tag{E15}
+\end{equation}
+
+where $H = 8{,}760$~h/yr converts annual energy [MWh/yr] to average power [MW], and the utilisation factor $\gamma^{\mathrm{infr}}_l$ scales average power to peak capacity requirements. Infrastructure is shared across vessel classes: a methanol storage terminal serves all vessel classes running on methanol.
+
+An annual build limit $\bar{q}_l$~[MW/yr] constrains the practical rate of infrastructure expansion per type and port:
+\begin{equation}\label{eq:infra_limit}
+    q^{+}_{y,t,l,e} \leq \bar{q}_l
+    \qquad \forall\; y,\; (t,l),\; e
+\end{equation}
+
+\subsubsection{Decarbonisation Targets}
+
+Scope-1 fleet emissions must not exceed a declining share $\omega_y$ of reference-year emissions, following the FuelEU Maritime pathway:
+\begin{equation}\label{eq:E16}
+    \sum_{v \in \mathcal{V}} \sum_{t \in \mathcal{T}} \mathrm{troper}_{y,v,t} \cdot \varepsilon_t
+    \;\leq\; \omega_y \cdot \sum_{v \in \mathcal{V}} \sum_{t \in \mathcal{T}} \mathrm{troper}_{y_0,v,t} \cdot \varepsilon_t
+    \qquad \forall\; y > y_0
+    \tag{E16}
+\end{equation}
+
+A mandatory share $\gamma_y$ of new vessel purchases must use renewable propulsion technologies:
+\begin{equation}\label{eq:E17}
+    \sum_{v \in \mathcal{V}} \sum_{t \in \mathcal{T}_{\mathrm{ren}}} \sum_{a \in \mathcal{A}} n^{\mathrm{buy}}_{a,y,v,t}
+    \;\geq\; \gamma_y \cdot \sum_{v \in \mathcal{V}} \sum_{t \in \mathcal{T}} \sum_{a \in \mathcal{A}} n^{\mathrm{buy}}_{a,y,v,t}
+    \qquad \forall\; y \in \mathcal{Y}
+    \tag{E17}
+\end{equation}
+
+This constraint applies to the total fleet across all vessel classes, allowing the model flexibility in choosing which vessel classes transition first.
+
+\subsubsection{Retrofit and Fuel Conversion}
+
+Existing MGO vessels may be retrofitted to e-fuel, methanol or ammonia propulsion, subject to a minimum age $a \geq a_{\mathrm{retro}}^{\min}$. Retrofits preserve the vessel class:
+\begin{equation}\label{eq:E18}
+    n^{\mathrm{conv}}_{a,y,v,\text{MGO}} =
+    \sum_{t_t \in \{\text{e-fuel},\, \text{methanol},\, \text{ammonia}\}} n^{\mathrm{retro}}_{a,y,v,\text{MGO},t_t}
+    \qquad \forall\; a \geq a_{\mathrm{retro}}^{\min},\; y > y_0,\; v \in \mathcal{V}
+    \tag{E18}
+\end{equation}
+
+Non-fossil technologies cannot be retrofitted away from their current propulsion system:
+\begin{equation}\label{eq:E18b}
+    n^{\mathrm{conv}}_{a,y,v,t} = 0
+    \qquad \forall\; t \notin \{\text{MGO}\},\; a,\; y,\; v
+\end{equation}
+
+\subsubsection{Auxiliary Constraints}
+
+New vessels are purchased exclusively at age zero:
+\begin{equation}\label{eq:buy_age}
+    n^{\mathrm{buy}}_{a,y,v,t} = 0 \qquad \forall\; a > 0,\; y,\; v,\; t
+\end{equation}
+
+Sales cannot exceed the existing fleet, and newly purchased vessels cannot be sold in the same period:
+\begin{align}
+    n^{\mathrm{sell}}_{a,y,v,t} &\leq n^{\mathrm{tot}}_{a,y,v,t} \qquad &&\forall\; a,\; y,\; v,\; t \label{eq:sell_bound} \\
+    n^{\mathrm{sell}}_{0,y,v,t} &= 0 \qquad &&\forall\; y > y_0,\; v,\; t \label{eq:no_sell_new}
+\end{align}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\subsection{Scenario Framework}\label{sec:scenarios}
+
+Fuel costs and carbon prices are the most uncertain model parameters. Four scenarios span the range of uncertainty:
+
+\begin{table}[htbp]
+\centering
+\caption{Scenario definitions.}
+\label{tab:scenarios}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Scenario} & \textbf{Renewable fuel cost} & \textbf{Fossil fuel cost} & \textbf{Carbon price} \\
+\midrule
+BAU     & Baseline & Baseline & EU-ETS baseline \\
+FuelEU  & Low      & High     & FuelEU high \\
+NECP    & Low      & High     & EU-ETS high (30--350~\euro{}/tCO$_2$) \\
+GoRES   & Low      & High     & EU-ETS very high (30--1{,}000~\euro{}/tCO$_2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\subsection{Implementation}\label{sec:implementation}
+
+The model is implemented in Python using Pyomo. Integer fleet variables are relaxed to non-negative reals for LP tractability. Country-specific fuel prices for seven North Sea riparian states (Belgium, Denmark, Germany, Netherlands, Norway, Sweden, United Kingdom) are averaged across ports to obtain fleet-level fuel costs. Route-level transport demand is aggregated using a freight-weighted average route length~$\bar{L}_y$ (Eq.~\ref{eq:E11}), reducing the per-route optimisation to a scalar demand per period while preserving the distance-weighted cost structure.
+
+The vessel class dimension $v \in \mathcal{V}$ enforces that each cargo segment (liquid bulk, dry bulk, container, specialised) is served exclusively by its own vessel class. This prevents the optimiser from substituting, for example, container ships to satisfy liquid bulk demand, ensuring that fleet transition pathways reflect the physical constraints of maritime cargo handling.
+\end{document}

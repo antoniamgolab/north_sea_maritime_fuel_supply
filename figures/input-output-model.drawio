@@ -1,0 +1,74 @@
+<mxfile host="Electron" modified="2026-01-13T14:36:58.197Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.8.2 Chrome/114.0.5735.289 Electron/25.8.1 Safari/537.36" etag="vhDgyZP32RUR851XCQwV" version="21.8.2" type="device">
+  <diagram name="Seite-1" id="fii69gw6spD4h048kQIW">
+    <mxGraphModel dx="2238" dy="888" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="81QuwO39KQ6HnKCd5VuR-1" target="81QuwO39KQ6HnKCd5VuR-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-1" value="Demand projections*&lt;br&gt;(OD flows, deep sea ships)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fontFamily=Garamond;" vertex="1" parent="1">
+          <mxGeometry x="250" y="280" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-2" value="Fuel costs (€/kWh)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fontFamily=Garamond;" vertex="1" parent="1">
+          <mxGeometry x="250" y="450" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-3" value="Vehicle costs&amp;nbsp;&lt;br&gt;(purchase and maintenance)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fontFamily=Garamond;" vertex="1" parent="1">
+          <mxGeometry x="250" y="370" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="81QuwO39KQ6HnKCd5VuR-5" target="81QuwO39KQ6HnKCd5VuR-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-5" value="Initital shipping fleet (by route)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Garamond;" vertex="1" parent="1">
+          <mxGeometry x="250" y="200" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-6" value="Port locations" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Garamond;" vertex="1" parent="1">
+          <mxGeometry x="250" y="120" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-7" value="Fuel-demands" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Garamond;" vertex="1" parent="1">
+          <mxGeometry x="800" y="220" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-8" value="Shipping fleet development" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Garamond;" vertex="1" parent="1">
+          <mxGeometry x="800" y="320" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-9" value="*Demand: Given by &lt;b&gt;&lt;u&gt;tons &lt;/u&gt;&lt;/b&gt;by path length (for transport that is not within North-Sea or is deep-sea shipping) and with origin + destination for transport within North-Sea" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fontFamily=Garamond;dashPattern=1 1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="500" y="630" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="81QuwO39KQ6HnKCd5VuR-10" target="81QuwO39KQ6HnKCd5VuR-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="81QuwO39KQ6HnKCd5VuR-10" target="81QuwO39KQ6HnKCd5VuR-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" edge="1" parent="1" source="81QuwO39KQ6HnKCd5VuR-10" target="81QuwO39KQ6HnKCd5VuR-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-10" value="&lt;font&gt;&lt;b&gt;Optimization model&lt;br&gt;&lt;/b&gt;&lt;br&gt;&lt;/font&gt;&lt;ul&gt;&lt;li style=&quot;text-align: left;&quot;&gt;&lt;b&gt;&lt;font&gt;Cost-optimization&lt;/font&gt;&lt;/b&gt;&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;&lt;font&gt;Vehicle stock modeling&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;&lt;font&gt;Fueling infrastructure expansion&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;&lt;font&gt;Spatial flexibility in fueling activity&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Garamond;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="530" y="170" width="200" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-11" value="Capacity exapansion of charging and fueling infrastructure at ports" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Garamond;" vertex="1" parent="1">
+          <mxGeometry x="800" y="420" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.002;entryY=0.106;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="81QuwO39KQ6HnKCd5VuR-6" target="81QuwO39KQ6HnKCd5VuR-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.01;entryY=0.772;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="81QuwO39KQ6HnKCd5VuR-3" target="81QuwO39KQ6HnKCd5VuR-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.014;entryY=0.883;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="81QuwO39KQ6HnKCd5VuR-2" target="81QuwO39KQ6HnKCd5VuR-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="527" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-20" value="Ship drive-train technologies&lt;br&gt;(together with fuel options + applicability by transport range)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Garamond;" vertex="1" parent="1">
+          <mxGeometry x="250" y="530" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="81QuwO39KQ6HnKCd5VuR-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.912;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="81QuwO39KQ6HnKCd5VuR-20" target="81QuwO39KQ6HnKCd5VuR-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

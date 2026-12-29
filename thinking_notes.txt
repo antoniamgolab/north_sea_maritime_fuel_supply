@@ -1,0 +1,48 @@
+What is the research here?
+
+MAIN RQ: 
+RQ1: investments in infrastrucrture in the north-sea under policy and energy price cost uncertainty?
+RQ2: -> What role does fuel shipping may play to counteract 
+why north-sea? important port network? 
+-> what are local vs. exogenous demands required? WHERE DO THE ALTERNATIVE FUELS COME FROM?? 
+
+! I need to consider also where from the fuels have been importatnt to f.e. Germany? (exporting coutry ? ) becauses energy system optimization has kind of already optimized... 
+
+-> rq2 movitation: becuase of price differentials with how these have been produced. critical question: are energy system model outputs sufficient to give granularity on the quantities and different types of production? ACTION!: review sources of fuel differences
+
+!open question: to what extend do the pricees really differ between the nodes? WHERE do fuel price differences for the maritime alternative fuels actually stem from? 
+
+How to frame the perspective of the model: who is the decision maker? 
+
+why can we make the system boundary at the north-sea?? (short distances?)
+
+ACTION!: Also is the data set complete or should I again contact Jasper Vershur for more completeness of the data set? what are the asssumptions in the data set and what is not included? how does this impact the results? 
+
+acknowledgement: Hannah Bennoui, Jasper Verschur
+
+
+critical remark: but are the fuel transport thingies are these so relevant in the greater scheme? arent those like a couple of ships and thats it
+
+how is sctually now with fuel transport of MGo and stuff?? what is the need now to transport it from A to B or is it always coming from land? 
+
+
+novelty:
+(1) this fuel transport aspect 
+(2) combined impact of spatially differing costs with policy uncertainty -> will the policy uncertainty have signifcant impact here? 
+
+
+what about the load and specific demand values? what about fuel mixes? 
+
+important thing/graph: fuel cost mapping from energy system models to the different types of fuels 
+also which other measures are relevant for carbon reduction? 
+
+important model functionality: blending; so there are different things to consider: vessel retrofit (carbon emission reducing measure); fuel blending; neew vessel type; new fuel tpye; also what kind of vessel retrofits? ; 
+
+
+
+Okay so maybe the following literature review:
+Motivation: uncertainties in developments of hydrogen economy but the 
+-> most relevant uncertainties consider the "where would it stem from" and what then then "no-regret investment decisions into the infrastructure"; potential for methodology: extend towards investment decisions in also the energy infrastructure related to the supply of the fuels --- different degrees in geopolitical dimension, i.e. if it is mostly dependent on e-fuels from outside or inside europe -> defining energy system scenarios that are most relevant (max. 2); 
+(1) supply chains for maritime - mostly global / and fuel specific 
+(2) energy system model coupling [supply chains]
+(3) 

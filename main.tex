@@ -1,0 +1,1343 @@
+\documentclass[12pt,a4paper]{article}
+
+% Language setting
+\usepackage[british]{babel}
+
+% Set page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+
+%----------- APA style references & citations (starting) ---
+% Useful packages
+%\usepackage[natbibapa]{apacite} % APA-style citations.
+
+\usepackage[style=apa, backend=biber]{biblatex} % APA 7th edition style citations using biblatex
+\addbibresource{references.bib} % Your .bib file
+
+% Formatting DOI in APA-7 style
+%\renewcommand{\doiprefix}{https://doi.org/}
+\usepackage{booktabs} % Für professionelle Linien
+\usepackage{tabularx} % Für automatische Zeilenumbrüche
+\usepackage[flushleft]{threeparttable} % Korrektur von sevenparttable
+\usepackage{ragged2e} % Für besseren Textfluss in engen Spalten
+% Add additional APA 7th edition requirements
+\DeclareLanguageMapping{british}{british-apa} % Set language mapping
+\DeclareFieldFormat[article]{volume}{\apanum{#1}} % Format volume number
+
+% Modify 'and' to '&' in the bibliography
+\renewcommand*{\finalnamedelim}{%
+  \ifnumgreater{\value{liststop}}{2}{\finalandcomma}{}%
+  \addspace\&\space}
+  
+%----------- APA style references & citations (ending) ---
+
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{hyperref}
+%\usepackage{orcidlink}
+\usepackage[title]{appendix}
+\usepackage{mathrsfs}
+\usepackage{amsfonts}
+\usepackage{booktabs} % For \toprule, \midrule, \botrule
+\usepackage{caption}  % For \caption
+\usepackage{threeparttable} % For table footnotes
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{chngcntr}
+\usepackage{booktabs}
+\usepackage{lipsum}
+\usepackage{subcaption}
+\usepackage{authblk}
+\usepackage[T1]{fontenc}    % Font encoding
+\usepackage{csquotes}       % Include csquotes
+\usepackage{diagbox}
+\usepackage{comment}
+\usepackage{url}
+\usepackage{lmodern}
+\usepackage{pifont}
+\usepackage{soul,color}
+\usepackage[justification=raggedright, singlelinecheck=false]{caption}
+\usepackage{helvet}  % Load Helvetica (Arial-like)
+\usepackage{lmodern}  % Ensures default LaTeX font is available
+
+% Customize line spacing
+\usepackage{setspace}
+\onehalfspacing % 1.5 line spacing
+
+% Redefine section and subsection numbering format
+\usepackage{titlesec}
+\titleformat{\section} % Redefine section numbering format
+  {\normalfont\Large\bfseries}{\thesection.}{1em}{}
+  
+% Customize line numbering format to right-align line numbers
+%\usepackage{lineno} % Add the lineno package
+%\renewcommand\linenumberfont{\normalfont\scriptsize\sffamily\color{blue}}
+%\rightlinenumbers % Right-align line numbers
+
+%\linenumbers % Enable line numbering
+
+% Define a new command for the fourth-level title.
+\newcommand{\subsubsubsection}[1]{%
+  \vspace{\baselineskip}% Add some space
+  \noindent\textbf{#1\\}\quad% Adjust formatting as needed
+}
+% Change the position of the table caption above the table
+\usepackage{float}   % for customizing caption position
+\usepackage{caption}
+\captionsetup[table]{position=top} % caption position for tables
+
+% Define the unnumbered list
+\makeatletter
+\newenvironment{unlist}{%
+  \begin{list}{}{%
+    \setlength{\labelwidth}{0pt}%
+    \setlength{\labelsep}{0pt}%
+    \setlength{\leftmargin}{2em}%
+    \setlength{\itemindent}{-2em}%
+    \setlength{\topsep}{\medskipamount}%
+    \setlength{\itemsep}{3pt}%
+  }%
+}{%
+  \end{list}%
+}
+\makeatother
+
+% Suppress the warning about \@parboxrestore
+\pdfsuppresswarningpagegroup=1
+
+\date{}  % Remove date
+
+
+\begin{document}
+
+
+%----------
+
+
+\begin{center}
+{\LARGE Infrastructure, Fuels, Technologies: Contextualizing North-Sea Shipping in the Energy Transition} \\[5ex]
+
+{\large Antonia Golab} \\
+{\small
+Department, Company, Street, City, State ZIP, Country \\
+second.author@company.com
+} \\[1.2em]
+
+
+\end{center}
+
+\begin{abstract}
+Transportation is governed by überregionale decisions --- where refueling takes place and how ports will develop---, having overall limited impact on total energy demands, but creating locally high impacts and burdens to the local energy system.  
+\lipsum[1]
+\end{abstract}
+
+\textbf{Keywords}: keyword1, keyword2, keyword3, keyword4, keyword5, keyword6.  
+
+%-------------------------------------------
+% Paper Body
+%-------------------------------------------
+%--- Section ---%
+\section*{Nomenclature}
+
+\begin{tabbing}
+$T$\qquad \= Temperature (K)\\
+$u_i$ \> Velocity in the x-direction (m/s)\\
+$\tau_{ij}$ \> Shear stress (N/m2)\\
+$\omega$ \> Specific turbulent dissipation rate (1/s)\\
+$Y_\omega$ \> Dissipation of $\omega$
+\end{tabbing}
+
+
+
+%--- Section ---%
+\section{Introduction}
+\subsection{Motivation}
+
+\paragraph*{}
+
+\paragraph*{North Sea (4th paragr.)}: local networks, coupling of maritime with local networks and infrastructure development --- offshore energy, hydrogen economy; \cite{keijser_learning_2025}: title of paper: Learning across borders: Establishing transboundary coordination in Maritime Spatial Planning in the North Sea Region – Lessons from the NorthSEE project; \cite{gabrielii2025ports}: studies three norwegian ports qualitatively: main outputs are
+\begin{itemize}
+    \item ports are expected to play key role in facilitating hydrogen supply; 
+\end{itemize}
+green-ammonia corridor paper: showing key figure in need for european production vs. transportation costs for e-ammonia; BUT WHAT IF THIS will not develop? IMO policies are also uncertain + delayed
+\subsection{Research objective}
+\begin{itemize}
+    \item[RQ1] optimal supply chains (under different conditions in global developments?) under different energy system planning pathways (hydrogen infrastructure or no)
+    \item[RQ2] what are local energy supply infrastructure investments required? (in the dependency mode) \hl{at what resolution do i represent the supply chain? which matters/? actually levelized costs would be sufficient no? or kind of also electrolyzer capacity etc.? \dots... not levelized? would only make sense if lumpiness is involved, i.e., NO}
+\end{itemize}
+
+
+
+novelties (fixed 28th:
+\begin{itemize}
+    \item holistic consideration of fuel supply with port network at this geographic resolution
+    \item analysis of supply considering different degrees in non-eu transition
+    item (maybe analysis of the north sea, )
+\end{itemize}
+
+
+\begin{itemize}
+    \item do we need to look at infrastructure decision making on ports together with the supply chain?
+    \begin{itemize}
+        \item if yes \dots how do we measure this? 
+        \begin{itemize}
+            \item by if solution with vs. without supply chain consideration?
+            \item 
+        \end{itemize}
+    \end{itemize}
+    \item high resolution
+\end{itemize}
+
+scenarios: 
+\begin{itemize}
+    \item different dependencies on global developments and production (3x)
+    \item + LNG-independence scenario 
+    \item energy system planning pathways: different cost developments and potentials for renewables
+    \item policy dimension: uncertainty on IMO? 
+\end{itemize}
+
+\textit{What should the results look like}
+scenarios: (1) global collaborative integration, (2) 
+\textit{Ammonia-based green corridors} for sustainable maritime transportation(Zhang, 2023): local supply; 
+\paragraph*{Discussion}
+
+\begin{itemize}
+    \item indications for energy system planning in the north sea region
+    \item indications for 
+    \begin{itemize}
+        \item current observations: 
+        \begin{itemize}
+            \item Mimica2022: provision of local flexibility to distribution grid of battery-electric ferries and their contribution to less curtailment; providing operational perspective
+            \item gabriele2025 (appplied energy): looking at specific energy ports; also explore two way link
+            \item almeida2026: one-node model
+            
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+\paragraph*{Limitations to discuss}
+\begin{itemize}
+    \item no demand uncertainty
+    \item no fuel market modeled with different prices
+    \item transferrablity of these findings
+    \item would ships not reroute or transport change based on the fuel costs/prices?? 
+\end{itemize}
+
+\textbf{Final indications for the maritime sector in integrating to energy system planning:}
+\begin{itemize}
+    \item at higher regional resolution
+    \item hydrogen transportation/ carbon transportation/ LNG/ e-fuel etc..
+    \item end-fuel demands and where these come from
+    \item \textbf{How relevant are these demands to the energy system-scale planning?} / while knowing that these ports are quite flexible and have significant potential in lowering f.e. peak power loads; working at energy hubs 
+\end{itemize}
+
+Findings:
+
+\begin{itemize}
+    \item \textbf{NOT relevant for electricity system planning  in terms of demand}
+    \item \textbf{BUT} very relevant for the \textbf{e-fuel related energy system decisions}
+    \item 
+\end{itemize}
+Results: 
+\begin{itemize}
+    \item cost comparisons: sensitivity towards \% of externally allowed fuel provision + including system costs of scneario
+    \item comparison to \textit{planned} hydrogen production capacities/e-fuel production capcities (energy system plans vs.others \dots ) 
+\end{itemize}
+
+\paragraph{Where do geographic price differences stem from?} 
+\begin{itemize}
+    \item Port infrastructures and bunkering networks are fundamentally changing with the application of alternative fuels
+    \begin{itemize}
+        \item [Chen et al, 2026]: looking at methanol bunkering: more dispere bunkering network needed due to need to refuel (lower energy density); emphasizes need to planning for global supply chains, considering these relocations 
+    \end{itemize}
+\end{itemize}
+
+\subsection{Problem Statement}
+\begin{itemize}
+    \item \textit{Shaping resilient pathways for maritime decarbonization in the North Sea}
+    \item Resilience --- again uncertainties arrising from the energy system decarbonization; (in terms of carbon reduction) ; what is very relevant for methonal in terms of carbon reduction is the \textbf{feedstock}
+   
+    \begin{itemize}
+        \item [Ye et al, 2026]
+    \end{itemize}
+\end{itemize}
+
+\paragraph*{What is scenario and what is }
+
+\cite{law_stochastic_2027} (applied energy): focusing on life-cycle costs; conducts stochastic analysis for techno-economic competitiveemness of hydrogen-based propulsion system; conclude that long-term investment risk and policy uncertainty is importatnt to take into account in the analyses; finding on competitivness: comaring MGO/HFO vs. hybrid electric propulsion with direct liquid hydrogen vs. on-ship hydrogen production unit with methane and carbon capture
+\cite{fadaie_systematic_2025} (advances in applied energy): review fuels and technologies together with specific consideration of vessel types. identifying that for reduction of co2, the most relevant measure are alternative fuels \dots including the different measures into the ship design?? interesting observations:
+\begin{itemize}
+    \item nuclear energy and methanol have high potential for carbon emission reduction
+    \item high variability in the ppotential for methanol in its \textbf{performance}
+    \item LNG has overall robust carbon reduction potential, but these are relatively low and indicate that this is not a long-term solution, sather transition fuel
+    \item \hl{also there is this indication of which vessel type can take on which fuel}
+    \item \textbf{important: source of fuel}
+    \item also fuel mixes? 
+    \item In summary, while alternative fuel has been identified as a promising measure with high potential for CO2 emission reduction in maritime applications, the extent of reduction is highly dependent on the scope of life-cycle analysis, the fuel source (green or blended), especially if the alternative fuel is not fully renewable, and the vessel’s design and operational strategy. Studies employing full WTW assessments yield more conservative but realistic figures, highlighting the importance of comprehensive system boundaries when evaluating alternative fuels.
+\end{itemize}
+\cite{xing_alternative_2021}: have identified relevant alternative fuels for the transition; today: \textbf{HFO, MDO, MGO}; in past two decades: \textbf{LSHFO, LNG, LPG, methanol}; \hl{\textit{What of these are relevant for the North-Sea?}}; 
+\section{Literature review}; expected in the upcoming decades: \textbf{carbon-neutral bio-fuels, zero carbon synthetic fuels (hydrogen,  ammonia) } ; Ammonia: one of the highest production capacities already, currently used as a fertilizer; co2 depends on the energy sources; feedstock may be nitrogen and hydrogen or nitrogen and water; simultaneous co2 caption is need; storage is at -33 degress celsius; risk of explosion and toxicity, safety in transporation (still less expensive than storage of hydrogen); renewable natural gas is not as competitive and ng-infrastructure is not recommended to be build; Methanol: easier to store and transport than ammonia and hydrogen and lower emissions and carbon footprint than conventional fuels; renewable methanol can be produced from biomass; production costs of renewable methanol are 2-3 times higher!; 
+
+\cite{gabrielii_energy_2025} (applied energy): focus
+are port investments in energy transition --- transformation to energy hubs; selects four cases in Norway. challenge they identify: high uncertainty in future fuel mix, therefore high uncertainty in what specifically smaller ports should offer; OPS; energy hub transformtation with OPS, on-site sea water heat pump, solar power; electrilysers and h2 storage; hydrogen as feedstock but also as an \textit{energy vector} - ports may become export hubs; esbjerg is currently number one OSW hub; \textbf{we will consider a reduced \textit{energy hub} perspective here} /limitation? / assumption; they find: (-) port location determines the degree of possible sector coupling (also close by industries/ which kind of ships...) - this is not considered in the present study but more seen as a follow up analysis; but still needs to be part of the future work. \textbf{discussion}; for h2 local production would be super import s; method: mostly qualitative
+\cite{prieto_multiobjective_2026} (applied energy): super detailed/niche application of optimization to optimizing process of liquid organic hydrogen carrier
+\cite{}
+\hl{where do diffferent alternative fuels come from?}
+    \subsection{Network design models in maritime}
+    \textit{scopes and decision making; case studies}
+    \begin{itemize}
+        \item stochasticity: what parameters, how considered? demand and fuel prices
+        \item [Chen et al, 2026]: considered stochasticity in demand and fuel prices/carbon taxes
+    \end{itemize}
+    \subsection{Shipping energy carriers}
+
+    \subsection{From traditional ports to energy hubs}
+    \begin{itemize}
+        \item [Chen et al, 2026]: planning global supply chains to meet new bunkering hubs; as well as fuel storage facility building pipeline transportation systems and bunkering equipment 
+    \end{itemize}
+\textit{Problem Statement:}
+\begin{itemize}
+    \item 
+\end{itemize}
+
+Maritime port infrastructure will transform with the decarbonization of shipping, in particular, in regard to charging/refueling infrastructure. The North-Sea encompasses important ports for short-sea and deep-sea shipping. Compared to other vehicles types, there is a wide range of possible alternative fuels that are embedded in different energy system decarbonization pathways. At regional level, the supply chains of these fuels need a long-term vision and concrete quantification of demand for a sustainable build-up of these supply chain infrastructure (including production, storage, transport and fueling). Given locally diverging developments of energy systems in the countries around the North-Sea area, and the mobility of ships that visit different ports for loading and unloading, there is an increased flexibility in the spatial dimension for the allocation of fueling and charging between these ports.
+
+The objective of this paper is the long-term planning of fueling/charging infrastructure at ports in the North-Sea, under different decarbonization scenarios, while considering the cost-optimal decarbonization of the fleet, together with the cost-optimal fueling. A central feature is the spatial flexibility in the allocation of fueling activity for short-sea shipping between North-Sea ports.
+
+The objective of this paper is to understand the transition of the ships in the North Sea and required investments into maritime port infrastructure under the consideration of long-term transition pathways.  
+
+ 
+\textit{Methodology:} The methodology is based on a mixed-integer linear program that optimizes the costs of transport, fleet replacements, investments into infrastructure, and carbon emissions.
+
+
+\section{Literature Review}
+\subsection{Decarbonization of the shipping sector (HB)}
+To transition to different types of fuels for ships, which kind of changes are needed and what are the costs?
+\begin{table}[!ht]
+\centering
+\caption{Ship types: Fuel type, adjustments, estimated costs and challenges \cite{marinepublic2025},\cite{shipuniverse_lng_conversion}}
+\label{tab_a1}
+\begin{threeparttable}
+    \footnotesize % Verringert die Schriftgröße, um die 7 Spalten auf die Seite zu bekommen
+    % 'tabularx' berechnet die Spaltenbreiten automatisch
+    \begin{tabularx}{\textwidth}{@{} >{\RaggedRight\arraybackslash}p{2.2cm} *{6}{X} @{}}
+        \toprule
+        \textbf{Ship types} & \textbf{HFO} & \textbf{MGO} & \textbf{LNG} & \textbf{Methanol} & \textbf{Ammonia} & \textbf{Biofuel} \\
+        \midrule
+        Containership ($>$10,000 TEU) & Standard & Minor adjustm. (temp. control); automatic switching & Retrofit: \$25--35m; dual-fuel engine & Retrofit: €250--550/kW; \$10--30m total & Experimental; toxic, safety risks & Drop-in; limited availability \\
+        \addlinespace
+        Oil tanker (VLCC) & Standard & Switching necessary & Retrofit: \$20--32m per ship & Pilot projects; high complexity & High safety req.; prototypes & Compatible; limited scale \\
+        \addlinespace
+        Bulk carrier & Standard & Minimal & Retrofit: \$18--28m per ship & Tank/engine modifications & High risks; few projects & Drop-in; simple integration \\
+        \addlinespace
+        Ro-Ro & Standard & Minimal & Retrofit: \$12--22m per ship & Dual-fuel newbuilds & Hardly implemented & Drop-in; supply bottlenecks \\
+        \addlinespace
+        Passenger Ferry & Standard & Minimal & Selective fleets & Complex but potential & Safety concerns & Drop-in; tourism interest \\
+        \bottomrule
+    \end{tabularx}
+    \begin{tablenotes}
+        \item \textit{Note:} HFO = Heavy Fuel Oil; MGO = Marine Gas Oil; VLCC = Very Large Crude Carrier. Ship categories align with the port call analysis for the North Sea region.
+    \end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Decarbonization scenarios for the shipping sector (in the context of energy system decarbonization) (HB)}
+
+
+\subsubsection{Fuel Availability \& Energy Supply Chains}
+Supply chains for renewable maritime fuels are not yet established and require the construction of entire value chains from renewable electricity generation to fuel synthesis.
+\textbf{\begin{itemize}
+    \item \textbf{Dependence on Electricity:} The availability of all renewable fuels is fundamentally constrained by the availability of renewable electricity.
+    \item \textbf{Supply Chain Components:} The value chain involves electricity generation (e.g., offshore wind), electrolysis, buffer storage (to manage intermittency), synthesis (e.g., Haber-Bosch for ammonia), and distribution. 
+    \item \textbf{Maturity:} Hydrogen production via electrolysis is technically feasible but expensive. Direct Air Capture (DAC) for carbon—required for sustainable e-fuels is still a prototype technology with high cost uncertainties.
+\end{itemize}}
+Dependence on Electricity: The availability of all renewable fuels (eH, eA, eF) is fundamentally constrained by the availability of renewable electricity.
+\subsubsubsection{Current State of Adoption}
+\begin{itemize}
+    \item \textbf{Market Penetration:} Supply of zero-emission fuels (ZEF) is "almost non-existing" in most ports. While LNG is available in some ports, ammonia and hydrogen are mostly in planning stages.\cite{nordic2022zerocarbon}
+    \item \textbf{ Early Adopters:} Adoption is driven by specific segments. Offshore supply vessels and ferries in Norway are early adopters due to public tenders and short distances. Conversely, the coastal fishing and general cargo segments show weak demand for new fuels.\cite{gabrielii2025ports}
+    \item \textbf{Onshore power supply Usage:} While OPS  infrastructure exists, its impact on total shipping emissions is currently limited (covering less than 5\% of energy use in Nordic traffic) because it only addresses emissions at berth. \cite{gabrielii2025ports}
+\end{itemize}
+
+
+
+\subsubsubsection{Alternative Fuels production}
+\begin{itemize}
+    \item \textbf{Fischer-Tropsch E-fuels (eF):} Synthetic hydrocarbons (e.g., e-diesel, e-MGO) produced from renewable hydrogen and captured $CO_2$. These are compatible with current drivetrains
+    \item \textbf{Renewable Ammonia (eA):}Produced via the Haber-Bosch process using renewable hydrogen and nitrogen captured from the air. It utilizes fuel cells or combustion engines. It offers easier storage (-33°C) compared to hydrogen but faces challenges regarding toxicity.[\cite{gray2021decarbonising}]
+    \item \textbf{Renewable Hydrogen used to produced e- fuels (eH):}Produced via electrolysis. Requires fuel cells or modified engines. Stored as a liquid ($LH_{2}$) at -252.8°C.[\cite{brinner2018powertogas}]
+\end{itemize}
+\subsubsubsection{Are the technologies and fuels cost-competitive?} 
+Information from \cite{martin202Xrenewable} paper. NOCH NACH ANDEREN SUCHEN:
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{p{0.45\textwidth} | p{0.45\textwidth}}
+        \textbf{Current Status (2020)} &
+        \textbf{Future Projections (2050)} \\ \hline
+        In 2020, carbon-neutral shipping using e-fuels was estimated 
+        to increase fuel costs by \textbf{10 to 14 times}, depending 
+        on the electricity source.\cite{martin202Xrenewable} &
+        Costs for renewable fuels are projected to decrease significantly 
+        by 2050: \textbf{51\%} for hydrogen, \textbf{41\%} for ammonia, 
+        and \textbf{68\%} for e-fuels. Despite these reductions, shipping 
+        is expected to face the highest cost disadvantages among transport 
+        modes due to the low baseline cost of fossil shipping fuels. \cite{martin202Xrenewable}
+    \end{tabular}
+    \caption{Comparison of current and projected future costs for renewable shipping fuels}
+    \label{tab:shipping_costs}
+\end{table}
+
+\subsubsubsection{ Shipping Ranges and Payload Limitations}
+The transition to alternative fuels impacts the operational range and cargo capacity due to the lower volumetric energy density of zero-emission fuels compared to HFO/MGO.
+\begin{itemize}
+    \item \textbf{Payload Loss:} Hydrogen storage systems (cryotanks) and ammonia tanks are bulkier and heavier than fossil fuel tanks. This results in a payload loss of approximately 10\% for hydrogen ships and 12\% for ammonia ships. \cite{martin202Xrenewable}
+    \item \textbf{Operational Implications:} These losses effectively reduce the revenue-generating capacity of the vessel per voyage, acting as a "multiplicator for cost increases". While specific range distances in kilometers are fleet-dependent, the reduced energy density implies more frequent bunkering is required compared to conventional vessels.\cite{martin202Xrenewable}
+\end{itemize}
+
+
+\subsection{Modeling shipping decarbonization (AG)}
+%--- Section ---%
+\section{Methodology and Data Sources}\label{sec2}
+\subsection{Overview}
+\textit{insert here a flow chart illustrating the methodology and scenario analysis/ together with exgoneous and endogenous variables}
+
+Core assumptions of the model are:+
+\begin{itemize}
+    \item Static demand
+    \item 
+\end{itemize}
+\subsection{Two-stage stochastic program}
+
+\subsection{North Sea case study}
+
+\subsection{Scenario building}
+\section{Stochastic scenarios}
+
+\section{Cases}
+
+
+\section{Mathematical Model Formulation}
+
+The optimisation model is formulated as a multi-period techno-economic network model for the joint optimisation of transport operations, energy supply, fleet transition, and port infrastructure investments in North Sea port-hinterland systems.
+
+\subsection{Sets and Indices}
+
+\begin{align*}
+p \in P &\quad \text{Ports},\\
+h \in H &\quad \text{Hinterland nodes},\\
+a \in A &\quad \text{Transport corridors (arcs)},\\
+?m \in M &\quad \text{Transport modes},\\
+v \in V &\quad \text{Vehicle and vessel classes},\\
+k \in K &\quad \text{Propulsion technologies},\\
+f \in F &\quad \text{Energy carriers},
+\\
+t \in T &\quad \text{Time periods},
+\\
+s \in S &\quad \text{Policy and scenario configurations}.
+\end{align*}
+
+\subsection*{1.2 Parameters}
+
+\subsubsection*{Transport Demand and Network}
+\begin{align*}
+    D_{od,t} &: \text{ Freight demand between OD-pair } (o,d)\ \text{[tonnes]},\\
+    d_{od} &: \text{ Distance of corridor} \ \text{[km]},\\
+    \text{Cap}^{veh}_{v} &: \text{Capacity of vehicle}\ \text{[tonnes]},\\
+    \text{Cap}^{\text{net}}_{a,m,t} &: \text{ Capacity of arc } a \text{ for mode } m\ \text{[tonnes]}.
+\end{align*}
+
+\subsubsection*{Energy and Technology}
+\begin{align*}
+    EI_{m,v,k,f} &: \text{ Energy intensity [MWh/tonne-km]},\\
+    \eta_{k,f} &: \text{ Efficiency of technology } k \text{ using fuel } f,\\
+    \text{Range}_{v,k} &: \text{ Maximum operational range [km]},\\
+    P^{\text{fuel}}_{p,f,t} &: \text{ Fuel price at port } p\ \text{[€/MWh]},\\
+    P^{\text{el}}_{p,t} &: \text{ Electricity price [€/MWh]},\\
+    EF_f &: \text{ Emission factor of fuel } f\ \text{[tCO$_2$/MWh]},\\
+    P^{\text{CO}_2}_{t,s} &: \text{ Carbon price [€/tCO$_2$]}.
+\end{align*}
+
+
+\subsubsection*{Infrastructure}
+\begin{align*}
+    \text{Cap}^{\text{grid}}_{p,t} &: \text{ Grid connection capacity [MW]},\\
+    \text{Cap}^{\text{OPS},0}_p &: \text{ Existing shore power capacity [MW]},\\
+    \text{Cap}^{\text{bunk},0}_{p,f} &: \text{ Existing bunkering capacity [t/day]},\\
+    \text{Cap}^{\text{stor},0}_{p,f} &: \text{ Existing storage capacity},\\
+    IC^{\text{ch}}_p &: \text{ Investment cost charging [€/MW]},\\
+    IC^{\text{bunk}}_{p,f} &: \text{ Investment cost bunkering [€/t/day]},\\
+    IC^{\text{stor}}_{p,f} &: \text{ Investment cost storage [€/MWh or €/t]}.
+\end{align*}
+
+\subsubsection*{Fleet and Operations}
+\begin{align*}
+    \text{Fleet}^0_{v,k} &: \text{ Initial fleet stock},\\
+    CAPEX_{v,k} &: \text{ Investment cost per unit},\\
+    OPEX_{v,k} &: \text{ Operational cost per tonne-km},\\
+    \tau^{\text{ref}}_{v,k} &: \text{ Refuelling/charging time [h]}.
+\end{align*}
+
+\subsubsection*{Policy}
+\begin{align*}
+    E^{\text{cap}}_{t,s} &: \text{ Emission cap},\\
+    \alpha^{\text{FuelEU}}_{t,s} &: \text{ Required GHG intensity reduction}.
+\end{align*}
+
+
+
+
+\subsection{Decision Variables}
+
+\paragraph{Transport and Energy}
+
+\begin{align}
+x_{a,m,v,t,y} \geq 0 \quad &\text{Transport flow [tonne-km]}\\
+y_{m,v,k,f,t}&\quad [0,1] \text{ Fuel share [\%]}\\
+E_{p,f,t} \geq 0 \quad &\text{Energy procured at port } p \text{ (MWh)},
+\end{align}
+
+\paragraph{Fleet}
+
+\begin{align}
+Inv^{fleet}_{v,t,t} \geq 0 \quad &\text{Fleet investment or retrofit in period $t$ },\\
+Fleet_{v,t,t} \geq 0 \quad &\text{Available fleet stock}.
+\end{align}
+
+\paragraph{Infrastructure}
+
+\begin{align}
+I^{ch}_{p,t} \geq 0 \quad &\text{Charging capacity expansion (MW)},\\
+I^{bunk}_{p,f,t} \geq 0 \quad &\text{Bunkering capacity expansion (t/day)},\\
+I^{stor}_{p,f,t} \geq 0 \quad &\text{Storage capacity expansion},\\
+Infra_{p,f,t} \geq 0 \quad &\text{ total available infrastructure capacity}.
+\end{align}
+
+---
+
+\subsection{Objective Function}
+
+The objective is to minimise total system cost:
+
+\paragraph{Objective Function}
+
+\begin{align}
+    \min Z = 
+        C^{\text{trans}} 
+        + C^{\text{energy}} 
+        + C^{\text{carbon}} 
+        + C^{\text{fleet}} 
+        + C^{\text{infra}} 
+        + C^{\text{oper}}.
+\end{align}
+\subsection*{Cost Components}
+
+\subsubsection*{Transport Operations}
+\begin{align}
+    C^{\text{trans}}
+    = \sum_{a,m,v,k,t}
+        OPEX_{v,k} \cdot x_{a,m,v,k,t} \cdot d_{od}
+\end{align}
+    
+\subsubsection*{Energy Procurement}
+\begin{align}
+    C^{\text{energy}}
+    = \sum_{p,f,t}
+        P^{\text{fuel}}_{p,f,t} \cdot E_{p,f,t}
+\end{align}
+
+\subsubsection*{Carbon Penalties}
+\begin{align}
+    C^{\text{carbon}}
+    = \sum_{f,t}
+         P^{\text{CO}_2}_{t,s}
+         \cdot EF_f
+         \cdot E_{f,t}
+\end{align}
+
+\subsubsection*{Fleet Investment Cost}
+\begin{align}
+    C^{\text{fleet}}
+    = \sum_{v,k,t}
+        CAPEX_{v,k} \cdot I^{\text{fleet}}_{v,k,t}
+\end{align}
+
+\subsubsection*{Infrastructure Investment Cost}
+\begin{align}
+    C^{\text{infra}}
+    =\ &\sum_{p,t}
+         IC^{\text{ch}}_{p} \cdot I^{\text{ch}}_{p,t}
+     + \sum_{p,f,t}
+         IC^{\text{bunk}}_{p,f} \cdot I^{\text{bunk}}_{p,f,t} \\
+     &+ \sum_{p,f,t}
+         IC^{\text{stor}}_{p,f} \cdot I^{\text{stor}}_{p,f,t} \nonumber
+\end{align}
+
+---
+
+\subsection{Constraints}
+
+\paragraph{Demand Satisfaction and Flow Balance}
+All origin-destination transport demand must be fulfilled across available modes and technologies.
+\begin{equation}
+\sum_{m \in M }\sum_{v\in V}\sum_{f\in F} x_{a,m,v,f,t} \geq D_{od,v,t}
+\quad \forall a,v,t.
+\end{equation}
+?The transport demand between origin and destination must be fully met:
+\begin{align}
+\sum_{a \in \delta^{+}(o)} x_{a,m,v,k,t}
+-
+\sum_{a \in \delta^{-}(o)} x_{a,m,v,k,t}
+&= D_{o,d,t}
+\end{align}
+
+\paragraph{Network capacity}
+The total electrical charging and OPS capacity at a port cannot exceed the local grid constraints unless reinforcement investments are made
+
+\begin{equation}
+x_{a,m,v,t,y} \leq Cap_{a,m}
+\quad \forall a,m,v,t,y.
+\end{equation}
+\paragraph{Energy Balance at Port Hub}
+The energy procured at port $p$ must meet the demands of departing voyages, inland logistics initiating at the port, and Onshore Power Supply (OPS) for hoteling vessels.
+\begin{align}
+E_{p,f,t} \;\ge\;
+\sum_{m,k,v}
+\left( 
+    x_{a,m,k,v,f,t} \cdot d_{od} \cdot EI_{m,v,k,f}
+\right)
+\;+\;
+E^{\text{OPS}}_{n,f,t}
+\qquad
+\forall p \in P,\ f \in F,\ t \in T
+\end{align}
+The charging power required simultaneously must not exceed the installed MW capacity.
+\begin{align}
+Load^{ch}_{p,t}
+\;\le\;
+\text{Cap}^{\text{OPS,0}}_{p}
+\;+\;
+\sum_{\tau \le t} I^{\text{ch}}_{p,\tau}
+\qquad \forall p \in P,\ t \in T
+\end{align}
+Total electricity demand must not exceed grid connection capacity. Grid expansion is made possible through investment.
+\begin{align}
+\sum_{f} E_{p,v,f,t}
+\;\le\;
+\text{Cap}^{\text{grid}}_{p,t}
+\;+\;
+\sum_{\tau \le t} I^{\text{ch}}_{p,\tau}
+\qquad \forall p \in P,\ t \in T
+\end{align}
+
+\paragraph{Energy demand}
+
+\begin{equation}
+E_{p,f,t} =\sum
+\frac{EI_{m,v,k}}{\eta_{k,f}} \, x_{a,m,v,k,t}
+\quad \forall a,m,v,k,f,t.
+\end{equation}
+
+
+\paragraph{Infrastructure capacity and Investment Evolution}
+Energy procurement cannot exceed the available infrastructure capacity (e.g., charging limits, bunkering throughput).
+\begin{align}
+Infra_{p,f,t}=
+\text{Infra}_{p,f,t-1}
++
+I^{\text{ch}}_{p,t}
++
+I^{\text{bunk}}_{p,f,t}
++I^{\text{stor}}_{p,f,t}
+\qquad
+\forall n \in P,\ i \in I,\ f \in F,\ t \in T
+\end{align}
+\begin{align}
+I^{ch}_{p,f,t}
+&\le
+\text{maxBuild}^{ch}_{p,t}
+\quad
+\forall p,t
+\end{align}
+Construction activity is limited per year (planning, permitting or construction capacities).
+\begin{align}
+?E_{n,f,t}
+&\le
+\text{Infra}_{p,f,t} \cdot \theta_i
+\qquad
+\forall p,i,f,t
+\end{align}
+where $\theta_i$ is the maximum annual utilization factor for infrastructure $i$
+\begin{equation}
+?E_{p,f,y}
+\leq Infra_{p,f,y} \cdot Rate^{chg}_{p,f}
+\quad \forall p,f,y.
+\end{equation}
+
+\paragraph{Infrastructure dynamics}
+The amount of bunker and storage capacity available daily is limited by infrastructure.
+\begin{equation}
+Infra_{p,f,y}
+=
+Cap^{0}_{p,f}
++ \sum_{\tau \le y} \left( I^{bunk}_{p,f,\tau} + I^{stor}_{p,f,\tau} \right).
+\end{equation}
+
+\paragraph{Vehicle Range Limits}
+Flow is restricted to zero if the corridor distance exceeds the maximum range of the selected technology, requiring refueling / recharging stops.
+\begin{equation}
+x_{i,j,m,k,v,f,t} = 0 \quad \text{if} \quad d_{i,j} > R_{m,k,v}
+\end{equation}
+
+\paragraph{Fleet dynamics}
+The vehicle fleet evolves dynamically over time..
+\begin{equation}
+?Fleet_{v,t,y}
+=
+Fleet^{0}_{v,t}
++ \sum_{\tau \le y} Inv^{fleet}_{v,k,t}.
+\end{equation}
+
+\begin{align}
+?Fleet^{\text{veh}}_{m,k,v,t}
+&=
+Fleet^{\text{veh}}_{m,k,v,t-1} \cdot (1 - Retire)
+\;+\;
+ Inv^{fleet}_{v,t}
+\qquad &&\forall\ m \in M,\ k \in K,\ v \in V,\ t \in T
+\end{align}
+\paragraph{Fleet capacity}
+Transport is limited by the total available fleet carrying capacity. Transport capacity must not exceed the physical capacity of the fleet.
+\begin{equation}
+\sum_{a,m} x_{a,m,v,k,t}
+\leq Fleet_{v,k,t} \cdot Cap^{veh}_{v} * Trips_{v,t}
+\quad \forall v,t,y.
+\end{equation}
+
+\paragraph{Emission constraint}
+Decarbonization Policy Caps assume that system-wide emissions must stay below mandated trajectories (e.g., FuelEU Maritime, NECP targets).
+\begin{align}
+\sum_{p \in P} \sum_{f \in F}
+    E_{v,k,f,t} \cdot EF_{f}
+\;\le\;
+Limit^{\text{CO}_2}_{t}
+\qquad \forall t \in T
+\end{align}
+\subparagraph{FuelEU}
+The emission intensity must not exceed the permissible maximum emission intensity.The average emission intensity must decrease compared to a reference value.
+
+\[
+\frac{\sum_{f} E_{f,t}}{\sum_{f} EF_{f} E_{f,t}}
+\le
+\left(1 - \alpha_{t,s}^{\mathrm{FuelEU}}\right)
+Intensity_{\mathrm{baseline}}
+\]
+
+tt---GEMINI 3 output below 
+
+\subsection{Model design}
+\section{Mathematical Model Formulation}
+
+The optimisation model is formulated as a multi-period techno-economic network model for the joint optimisation of transport operations, energy supply, fleet transition, and port infrastructure investments in North Sea port-hinterland systems.
+
+\subsection{Sets and Indices}
+
+\begin{align*}
+p \in P &\quad \text{Ports},\\
+h \in H &\quad \text{Hinterland nodes},\\
+n \in N &\quad \text{All network nodes } (N = P \cup H),\\
+a \in A &\quad \text{Transport corridors (arcs)},\\
+od \in OD &\quad \text{Origin-Destination pairs},\\
+m \in M &\quad \text{Transport modes},\\
+v \in V &\quad \text{Vehicle and vessel classes},\\
+k \in K &\quad \text{Propulsion technologies},\\
+f \in F &\quad \text{Energy carriers},\\
+t \in T &\quad \text{Time periods},\\
+s \in S &\quad \text{Policy and scenario configurations}.
+\end{align*}
+
+\subsection{Parameters}
+
+\subsubsection*{Transport Demand and Network}
+\begin{align*}
+    D_{od,t} &: \text{Freight demand for OD-pair } od \text{ in period } t \text{ [tonnes]},\\
+    d_{a} &: \text{Distance of arc } a \text{ [km]},\\
+    \text{Cap}^{\text{veh}}_{v} &: \text{Capacity of vehicle class } v \text{ [tonnes]},\\
+    \text{Cap}^{\text{net}}_{a,m,t} &: \text{Capacity of arc } a \text{ for mode } m \text{ in period } t \text{ [tonnes]},\\
+    Trips_{v,t} &: \text{Average number of trips per vehicle class } v \text{ per year}.
+\end{align*}
+
+\subsubsection*{Energy and Technology}
+\begin{align*}
+    EI_{m,v,k,f} &: \text{Energy intensity [MWh/tonne-km]},\\
+    \eta_{k,f} &: \text{Efficiency of technology } k \text{ using fuel } f,\\
+    \text{Range}_{v,k} &: \text{Maximum operational range [km]},\\
+    P^{\text{fuel}}_{p,f,t} &: \text{Fuel price at port } p \text{ [€/MWh]},\\
+    P^{\text{el}}_{p,t} &: \text{Electricity price at port } p \text{ [€/MWh]},\\
+    EF_f &: \text{Emission factor of fuel } f \text{ [tCO}_2\text{/MWh]},\\
+    P^{\text{CO}_2}_{t,s} &: \text{Carbon price [€/tCO}_2\text{]}.
+\end{align*}
+
+\subsubsection*{Infrastructure}
+\begin{align*}
+    \text{Cap}^{\text{grid}}_{p,t} &: \text{Grid connection capacity [MW]},\\
+    \text{Cap}^{\text{ch},0}_p &: \text{Existing shore power/charging capacity [MW]},\\
+    \text{Cap}^{\text{bunk},0}_{p,f} &: \text{Existing bunkering capacity [t/day]},\\
+    \text{Cap}^{\text{stor},0}_{p,f} &: \text{Existing storage capacity [MWh or t]},\\
+    IC^{\text{ch}}_p &: \text{Investment cost charging [€/MW]},\\
+    IC^{\text{bunk}}_{p,f} &: \text{Investment cost bunkering [€/t/day]},\\
+    IC^{\text{stor}}_{p,f} &: \text{Investment cost storage [€/MWh or €/t]},\\
+    \theta_{i} &: \text{Utilization factor for infrastructure type } i,\\
+     &: \text{Operational hours per year [h/year]}.
+\end{align*}
+
+\subsubsection*{Fleet and Operations}
+\begin{align*}
+    \text{Fleet}^0_{v,k} &: \text{Initial fleet stock},\\
+    CAPEX_{v,k} &: \text{Investment cost per vehicle unit [€]},\\
+    OPEX_{v,k} &: \text{Operational cost per tonne-km [€/tkm]},\\
+    Retire_{v,k} &: \text{Annual retirement rate of fleet [\%]}.
+\end{align*}
+
+\subsubsection*{Policy}
+\begin{align*}
+    Limit^{\text{CO}_2}_{t,s} &: \text{System-wide emission cap [tCO}_2\text{]},\\
+    \alpha^{\text{FuelEU}}_{t,s} &: \text{Required GHG intensity reduction [\%]},\\
+    Int_{\text{base}} &: \text{Baseline emission intensity [tCO}_2\text{/MWh]}.
+\end{align*}
+
+
+\subsection{Decision Variables}
+
+\paragraph{Transport and Energy}
+\begin{align*}
+x_{a,m,v,k,f,t}^{od} \geq 0 \quad &\text{Transport flow of OD-pair } od \text{ on arc } a \text{ [tonnes]}\\
+E_{p,f,t} \geq 0 \quad &\text{Energy procured at port } p \text{ [MWh]}\\
+E^{\text{OPS}}_{p,t} \geq 0 \quad &\text{Electricity procured for Onshore Power Supply [MWh]}
+\end{align*}
+
+\paragraph{Fleet}
+\begin{align*}
+Inv^{\text{fleet}}_{v,k,t} \geq 0 \quad &\text{Fleet investment or retrofit in period } t \text{ [units]},\\
+Fleet_{v,k,t} \geq 0 \quad &\text{Available fleet stock in period } t \text{ [units]}.
+\end{align*}
+
+\paragraph{Infrastructure}
+\begin{align*}
+I^{\text{ch}}_{p,t} \geq 0 \quad &\text{Charging capacity expansion [MW]},\\
+I^{\text{bunk}}_{p,f,t} \geq 0 \quad &\text{Bunkering capacity expansion [t/day]},\\
+I^{\text{stor}}_{p,f,t} \geq 0 \quad &\text{Storage capacity expansion [MWh or t]},\\
+Infra^{\text{ch}}_{p,t} \geq 0 \quad &\text{Total available charging capacity [MW]},\\
+Infra^{\text{bunk}}_{p,f,t} \geq 0 \quad &\text{Total available bunkering capacity [t/day]},\\
+Infra^{\text{stor}}_{p,f,t} \geq 0 \quad &\text{Total available storage capacity [MWh or t]}.
+\end{align*}
+
+---
+
+\subsection{Objective Function}
+
+The objective is to minimise the total system cost over the planning horizon:
+
+\begin{align}
+    \min Z = \sum_{t \in T} \left( C^{\text{trans}}_t + C^{\text{energy}}_t + C^{\text{carbon}}_t + C^{\text{fleet}}_t + C^{\text{infra}}_t \right)
+\end{align}
+
+\subsubsection*{Cost Components}
+
+\paragraph{Transport Operations:} Distance-based operational expenditures.
+\begin{align}
+    C^{\text{trans}}_t = \sum_{od,a,m,v,k,f} OPEX_{v,k} \cdot x_{a,m,v,k,f,t}^{od} \cdot d_{a}
+\end{align}
+    
+\paragraph{Energy Procurement:} Cost of fuels and electricity.
+\begin{align}
+    C^{\text{energy}}_t = \sum_{p,f} P^{\text{fuel}}_{p,f,t} \cdot E_{p,f,t} + \sum_{p} P^{\text{el}}_{p,t} \cdot E^{\text{OPS}}_{p,t}
+\end{align}
+
+\paragraph{Carbon Penalties:} Cost of emissions based on carbon pricing.
+\begin{align}
+    C^{\text{carbon}}_t = \sum_{p,f} P^{\text{CO}_2}_{t,s} \cdot EF_f \cdot E_{p,f,t}
+\end{align}
+
+\paragraph{Fleet Investment Cost:} Capital expenditure for new or retrofitted vehicles.
+\begin{align}
+    C^{\text{fleet}}_t = \sum_{v,k} CAPEX_{v,k} \cdot Inv^{\text{fleet}}_{v,k,t}
+\end{align}
+
+\paragraph{Infrastructure Investment Cost:} Port infrastructure capital expenditures.
+\begin{align}
+    C^{\text{infra}}_t &= \sum_{p} IC^{\text{ch}}_{p} \cdot I^{\text{ch}}_{p,t} 
+     + \sum_{p,f} IC^{\text{bunk}}_{p,f} \cdot I^{\text{bunk}}_{p,f,t} 
+     + \sum_{p,f} IC^{\text{stor}}_{p,f} \cdot I^{\text{stor}}_{p,f,t}
+\end{align}
+
+---
+
+\subsection{Constraints}
+
+\paragraph{1. Demand Satisfaction and Flow Balance}
+The transport demand between origin and destination must be fully met through network routing. For each node $n \in N$ and OD-pair $od = (o,d)$:
+\begin{align}
+\sum_{j: (n,j) \in A} \sum_{m,v,k,f} x_{(n,j),m,v,k,f,t}^{od} - \sum_{i: (i,n) \in A} \sum_{m,v,k,f} x_{(i,n),m,v,k,f,t}^{od} 
+= \begin{cases} 
+D_{od,t} & \text{if } n = o \\
+-D_{od,t} & \text{if } n = d \\
+0 & \text{otherwise}
+\end{cases}
+\quad \forall n, od, t.
+\end{align}
+
+\paragraph{2. Network Arc Capacity}
+The total transported volume cannot exceed the physical capacity of the transport corridor.
+\begin{align}
+\sum_{od,v,k,f} x_{a,m,v,k,f,t}^{od} \leq \text{Cap}^{\text{net}}_{a,m,t} \quad \forall a, m, t.
+\end{align}
+
+\paragraph{3. Energy Balance at Port Hub}
+The energy procured at port $p$ must meet the demands of departing voyages/logistics initiating at the port.
+\begin{align}
+E_{p,f,t} \geq \sum_{od, (p,j) \in A, m,v,k} \left( x_{(p,j),m,v,k,f,t}^{od} \cdot d_{(p,j)} \cdot EI_{m,v,k,f} \right) \quad \forall p \in P, f \in F, t \in T.
+\end{align}
+
+\paragraph{4. Infrastructure Dynamics}
+Available capacity equals initial capacity plus cumulative investments over time.
+\begin{align}
+Infra^{\text{ch}}_{p,t} &= \text{Cap}^{\text{ch},0}_{p} + \sum_{\tau \le t} I^{\text{ch}}_{p,\tau} \quad \forall p, t \\
+Infra^{\text{bunk}}_{p,f,t} &= \text{Cap}^{\text{bunk},0}_{p,f} + \sum_{\tau \le t} I^{\text{bunk}}_{p,f,\tau} \quad \forall p, f, t \\
+Infra^{\text{stor}}_{p,f,t} &= \text{Cap}^{\text{stor},0}_{p,f} + \sum_{\tau \le t} I^{\text{stor}}_{p,f,\tau} \quad \forall p, f, t.
+\end{align}
+
+\paragraph{5. Infrastructure Limits and Grid Capacity}
+Total electricity demand (for vehicle charging and OPS) must not exceed installed charging infrastructure capacity and grid connection limits.
+\begin{align}
+E_{p,\text{electricity},t} + E^{\text{OPS}}_{p,t} \leq Infra^{\text{ch}}_{p,t} \cdot HOURS \cdot \theta_{\text{ch}} \quad \forall p, t \\
+Infra^{\text{ch}}_{p,t} \leq \text{Cap}^{\text{grid}}_{p,t} \quad \forall p, t.
+\end{align}
+Bunkered fuel cannot exceed bunkering capacity.
+\begin{align}
+E_{p,f,t} \leq Infra^{\text{bunk}}_{p,f,t} \cdot H \cdot \theta_{\text{bunk}} \quad \forall p, f, t.
+\end{align}
+
+\paragraph{6. Vehicle Range Limits}
+Flow is restricted to zero if the corridor distance exceeds the maximum range of the selected technology.
+\begin{align}
+x_{a,m,v,k,f,t}^{od} = 0 \quad \text{if} \quad d_{a} > \text{Range}_{v,k} \quad \forall a, m, v, k, f, t.
+\end{align}
+
+\paragraph{7. Fleet Dynamics and Capacity}
+The vehicle fleet evolves dynamically based on retirements and new investments.
+\begin{align}
+Fleet_{v,k,t} = Fleet_{v,k,t-1} \cdot (1 - Retire_{v,k}) + Inv^{\text{fleet}}_{v,k,t} \quad \forall v, k, t.
+\end{align}
+Total transport volumes must not exceed the physical carrying capacity of the available fleet.
+\begin{align}
+\sum_{od,a,m,f} x_{a,m,v,k,f,t}^{od} \leq Fleet_{v,k,t} \cdot \text{Cap}^{\text{veh}}_{v} \cdot Trips_{v,t} \quad \forall v, k, t.
+\end{align}
+
+\paragraph{8. Decarbonization Policy Caps}
+System-wide emissions must stay below mandated trajectories (e.g., NECP targets).
+\begin{align}
+\sum_{p \in P} \sum_{f \in F} E_{p,f,t} \cdot EF_{f} \leq Limit^{\text{CO}_2}_{t,s} \quad \forall t \in T.
+\end{align}
+
+\paragraph{9. FuelEU Maritime Constraint}
+The average emission intensity of the procured energy must decrease by a mandated percentage compared to a baseline.
+\begin{align}
+\frac{\sum_{p \in P} \sum_{f \in F} E_{p,f,t} \cdot EF_{f}}{\sum_{p \in P} \sum_{f \in F} E_{p,f,t}} \leq \left(1 - \alpha_{t,s}^{\text{FuelEU}}\right) \cdot Int_{\text{base}} \quad \forall t \in T.
+\end{align}
+*(Note: To maintain linearity in the MILP model, this fractional constraint should be multiplied out in implementation: $\sum E \cdot EF \le (1-\alpha)Int_{\text{base}} \sum E$)*.
+
+
+
+
+
+\subsection{Model Classification}
+
+The resulting optimisation problem is a multi-period, network-based techno-economic mixed-integer linear programming (MILP) model that co-optimises transport flows, energy supply, fleet transition, and port infrastructure deployment under operational and policy constraints.
+
+
+
+
+
+
+
+
+
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{p{0.3\textwidth} | p{0.3\textwidth} | p{0.3\textwidth}}
+        \textbf{Status Quo} &
+        \textbf{Go RES}  &
+        \textbf{NECP Essential}\\ \hline
+       Business as usual, economic growth at the current rate, short term solutions, rapid regulatory change. & with high and early investments in green technologies, and therefore high offshore wind deployment which is a central factor for the North Sea case. & slower deployment of offshore wind, lower electricity demand increase, and considerably more nuclear power in the generation capacity mix.
+    \end{tabular}
+    \caption{ Scenario specification}
+    \label{tab:shipping_costs}
+\end{table}
+\begin{itemize}
+    \item FuelEU 
+\end{itemize}
+\begin{itemize}
+\item (1) Diese Verordnung gilt für alle zum Transport von Passagieren oder von Ladung zu kommerziellen Zwecken 
+eingesetzten Schiffe mit einer Bruttoraumzahl über 5 000, unabhängig von ihrer Flagge, in Bezug auf
+\item a) die während des Aufenthalts in einem Anlaufhafen im Hoheitsgebiet eines Mitgliedstaats verbrauchte Energie,
+\item b) die gesamte, auf Fahrten von einem Anlaufhafen im Hoheitsgebiet eines Mitgliedstaats zu einem Anlaufhafen im 
+Hoheitsgebiet eines Mitgliedstaats verbrauchte Energie,
+\item c) unbeschadet des Buchstabens b die Hälfte der auf Fahrten nach oder von einem Anlaufhafen in einem Gebiet in 
+äußerster Randlage im Hoheitsgebiet eines Mitgliedstaats von Schiffen verbrauchte Energie und
+\item d) die Hälfte der auf Fahrten nach oder von einem Anlaufhafen im Hoheitsgebiet eines Mitgliedstaats verbrauchte Energie, 
+wenn der vorherige oder nächste Anlaufhafen im Hoheitsgebiet eines Drittlands liegt.
+\item Die Kommission erlässt bis zum 31. Dezember 2025 Durchführungsrechtsakte zur Erstellung einer Liste von 
+benachbarten Containerumschlaghäfen. Danach aktualisiert die Kommission diese Liste alle zwei Jahre jeweils bis zum 31. 
+Dezember
+
+\end{itemize}
+\subsection{Energy Modeling}\label{sec2}
+\subsection{Emission Modeling}\label{sec2}
+
+
+\begin{itemize}
+    \item Data Aggregation: Utilization of Eurostat data, and national port statistics.
+    \item Review of Datasets: Comparison the Eurostat dataset with the ETIS+ dataset.
+    \item Energy Modeling: Methodology for converting cargo/vessel tonnages into energy demand (MWh) and required power capacities (MW).
+    \item Emission Modeling: using Emission-factors for different vessel types to show the Emissions per Port.
+\end{itemize}
+
+
+
+
+
+
+\subsection{Data Aggregation}\label{sec2}
+To ensure a reproducible and error-free selection of the relevant North Sea ports, an automated data integration process was implemented using Power Query. A predefined master list of key bunkering hubs, aligned with the geographic scope, served as the primary filter to consistently extract relevant maritime nodes from the Eurostast datasets from 2024 through a relational inner join. This methodological approach minimizes manual selection bias and ensures data integrity across multiple analytical stages.
+\subsection{Review of Datasets}\label{sec2}
+
+
+
+
+%--- Section ---%
+\section{Energy Demand Analysis: Current and Future States (MWh)}\label{sec3}
+
+\subsection{Maritime Fuel Demand}\label{subsec3}
+How is loading happening in maritime sector? 
+\subsubsection{HFO}\label{subsubsec3}
+
+\subsubsection{MGO}\label{subsubsec3}
+
+\subsubsection{LNG}\label{subsubsec3}
+
+\subsubsection{E-fuels}\label{subsubsec3}
+
+\subsection{Onshore Distribution Logistics}\label{subsec3}
+\textbf{FuelEU requires container and passenger ships at major EU ports to use On-Shore Power Supply (OPS) instead of auxiliary engines while berthed from 2030 onward.} It accelerates the concept of ports as energy hubs.
+Energy requirements for hinterland connectivity (heavy-duty trucking, rail) within the port perimeter.
+
+\subsection{Sector Coupling}\label{subsec3}
+Synergies between vessel bunkering and land-side logistics refueling. And Port connectivity. 
+
+
+%--- Section ---%
+\section{Infrastructure Transformation}\label{sec4}
+\subsection{Technological Changes and Investment Costs for Transition}
+
+The total availability of renewable fuels in the North Sea region and beyond is structurally constrained by local generation capacities, the efficiency and scale of electrolyzer infrastructure, and the ability to manage intermittent supply through advanced storage solutions.To transition from fossil fuels (fF) to zero-emission alternatives, significant changes are required in both vessel architecture and port infrastructure.
+\begin{itemize}
+    \item \textbf{Vessel Modifications:} The primary technological shift involves replacing internal combustion engines (ICE) optimized for heavy fuel oil (HFO) or marine gas oil (MGO) with drivetrain technologies compatible with renewable fuels. For hydrogen (eH) and ammonia (eA), this necessitates either electrochemical conversion via fuel cells or significant adjustments to combustion engines and fuel tank systems. Conversely, Fischer-Tropsch synthetic fuels (e-fuels) serve as "drop-in" solutions compatible with existing ICEs, requiring minimal vessel modification. [\cite{martin202Xrenewable}]
+    \item \textbf{Capital Expenditures (CAPEX)}: The investment costs for zero-emission vessels are substantially higher than conventional ones. For example, hydrogen-powered ships (utilizing fuel cells and cryotanks) are estimated to have a CAPEX factor of 2.0 times that of a fossil-fuel ship in 2035, decreasing to 1.3 by 2050. Ammonia-powered ships show similar cost premiums (factor of 2 in 2035), attributed to initially high fuel cell costs despite simpler storage requirements compared to hydrogen.[\cite{martin202Xrenewable}]
+    \item \textbf{Operational Costs (OPEX):} Fuel costs dominate the total cost of ownership (TCO). Switching to renewable fuels currently increases transport costs drastically estimates for 2020 show an increase of +271\% to +411\% for short-sea shipping using e-fuels compared to fossil benchmarks. [\cite{martin202Xrenewable}]
+\end{itemize}
+
+\subsection{Alternative Fueling Infrastructure}\label{subsec4}
+
+\begin{itemize}
+    \item \textbf{Onshore Power Supply (OPS):} For battery-electric ships and cold ironing (shore power while docked), ports require significant grid upgrades. Currently, 50\% of surveyed Norwegian ports report low-voltage OPS, but high-voltage systems are needed for larger vessels.\cite{martin2024fuelchoices}
+    \item \textbf{Hydrogen and Ammonia:} These require specialized bunkering infrastructure. To avoid expensive land-based infrastructure, direct bunkering (truck-to-ship or ship-to-ship) is often assumed in cost models. Large-scale adoption would eventually require storage buffers at the port, such as underground rock caverns for hydrogen, to decouple production from bunker demand \cite{gabrielii2025ports}.
+    \item \textbf{Safety Zones:} Ammonia's toxicity necessitates rigorous safety protocols and potentially larger safety zones during bunkering operations \cite{gabrielii2025ports}.
+\end{itemize}
+
+
+
+
+Die meisten alternativen Kraftstoffe erfordern zusätzlichen Lagerraum und Sicherheitsinfrastruktur sowie einen zeitaufwändigen Bunkervorgang.
+Studien zur lokalen Produktion und Versorgung von Häfen mit alternativen Schiffskraftstoffen sind rar und beschränken sich fast ausschließlich entweder auf die H2-Produktion oder auf größere Häfen.
+Capacities required for cryogenic fuels (LNG/Ammonia) and liquid energy carriers (Methanol).....
+Für Ammoniak, Wasserstoff, Methanol, Biogas und Power-to-X-Kraftstoffe abbilden der: 
+\begin{itemize}
+    \item Kosteneffizienz
+    \item Sicherheit und Akzeptanz
+    \item Emissionen,
+    \item Lebenszyklusanalyse (LCA) und nachhaltige Produktionswege
+\end{itemize}
+
+\subsection{The Port as an Energy Hub}\label{subsec4}
+Integration of offshore wind energy for local fuel production (using results from the other workpackages)...
+\begin{itemize}
+    \item \textbf{Ports can facilitate fuel availability by integrating with other sectors.} For example, coupling ports with Offshore Wind (OSW) farms allows for the local production of hydrogen using excess wind power.
+    \item \textbf{Co-locating fuel production} with industries that can utilize by-products increases economic viability. For instance, waste heat and oxygen from hydrogen electrolysis can be used by nearby aquaculture (fish farming) facilities.
+    \item Policy Pathways
+\end{itemize}
+
+
+
+
+%--- Section ---%
+\section{Operational Logistics and Economic Impact}\label{sec5}
+
+How charging times and new refueling procedures affect port stay durations and logistics chain synchronization....
+
+\subsection{Sensitivity to Fuel Prices}\label{subsec5}
+Impact of volatile fuel prices, as well as tariff or tax structures... Route selection... EU-ETS (Emissions Trading System) and FuelEU Maritime...
+
+\subsection{Time-Series Analysis}\label{subsec5}
+Documenting shifts in maritime operations based on historical data (2010–2020+)
+
+
+
+%--- Section ---%
+\section{CO2 Transport and Storage Infrastructure}\label{sec6}
+
+\subsection{Time-Series Analysis}\label{subsec5}
+
+%--- Section ---%
+\section{Discussion: Challenges and Synergies}\label{7}
+\begin{itemize}
+    \item Spatial constraints in ports: Competing land-use for energy vs. cargo.
+    \item Technological uncertainty: Hedging against "stranded assets" in fuel infrastructure.
+    \item The role of multimodal hubs in increasing system-wide energy efficiency.
+    \item The impact of ETS for fuel shifts
+\end{itemize}
+
+
+%--- Section ---%
+\section{Conclusion and Policy Recommendations}\label{sec8}
+\begin{itemize}
+    \item Summary of required MW-scale investments
+    \item Strategic guidance for port authorities and policymakers to accelerate the transition.
+\end{itemize}
+
+
+
+%--- Section ---%
+\section{How to Include Lists}\label{sec7}
+
+List in \LaTeX{} can be of three types: numbered, bulleted, and unnumbered. The ``enumerate'' environment produces a numbered list, the 
+``itemize'' environment produces a bulleted list, and the ``unlist''
+environment produces an unnumbered list.
+In each environment, a new entry is added via the \verb+\item+ command.
+
+\begin{enumerate}[label=\arabic*.]
+\item This is the 1st item
+\item Enumerate creates numbered lists, itemize creates bulleted lists, and unnumerate creates unnumbered lists.
+
+\begin{enumerate}[label=\alph*.]
+\item Second level numbered list. Enumerate creates numbered lists, itemize creates bulleted lists, and description creates unnumbered lists.
+\item Second level numbered list. Enumerate creates numbered lists, itemize creates bulleted lists, and description creates unnumbered lists.
+
+\begin{enumerate}[label=(\roman*)]
+\item Third level numbered list. Enumerate creates numbered lists, itemize creates bulleted lists, and description creates unnumbered lists.
+\item Third level numbered list. Enumerate creates numbered lists.
+\end{enumerate}
+
+\item Second level numbered list. Enumerate creates numbered lists, itemize creates bulleted lists, and description creates unnumbered lists.
+\end{enumerate}
+
+\item Numbered lists continue.
+\end{enumerate}
+Lists in \LaTeX{} can be of three types: enumerate, itemize, and description.
+In each environment, a new entry is added via the \verb+\item+ command.
+
+\begin{itemize}
+\item First level bulleted list. This is the 1st item
+\item First level bulleted list. Itemize creates bulleted lists, and description creates unnumbered lists.
+
+\begin{itemize}
+\item Second level dashed list. Itemize creates bulleted lists, and description creates unnumbered lists.
+\item Second level dashed list. Itemize creates bulleted lists, and description creates unnumbered lists.
+\end{itemize}
+
+\item First level bulleted list. Bullet lists continue.
+\end{itemize}
+
+\noindent
+Example of unnumbered list items:
+
+\begin{unlist}
+\item Sample unnumberd list text. Sample unnumberd list text. Sample unnumberd list text. Sample unnumberd list text. Sample unnumberd list text.
+
+\item Sample unnumberd list text. Sample unnumberd list text. Sample unnumberd list text.
+
+\item Sample unnumberd list text. Sample unnumberd list text. Sample unnumberd list text. Sample unnumberd list text. 
+\end{unlist}
+
+
+%--- Section ---%
+\section{How to Add Citations and a References List}
+
+You can simply upload a \verb|.bib| file containing your BibTeX entries, created with a tool such as JabRef. You can then cite entries from it, like this: \textcite{greenwade93}. Just remember to specify a bibliography style, as well as the filename of the \verb|.bib|. You can find a \href{https://www.overleaf.com/help/97-how-to-include-a-bibliography-using-bibtex}{video tutorial here} to learn more about BibTeX.
+
+Here is an example citation when you want an author name like \textcite{collins2011a} to appear in the text. And here's how to do a parenthetic citation, when you want to mention a reference at the end of a sentence or part of a sentence \parencite{collins2013}. It is possible to cite multiple references at the same time \parencite{collins2011b,collins2016,lunn2007a,lunn2007b,ross2006,shannon1948}.
+
+If you have an \href{https://www.overleaf.com/user/subscription/plans}{upgraded account}, you can also import your Mendeley or Zotero library directly as a \verb|.bib| file, via the upload menu in the file-tree.
+
+\subsection{Citation in text}
+Please ensure that every reference cited in the text is also present in the reference list (and vice versa). Citations in the text should follow the referencing style used by the American Psychological Association. You are referred to the Publication Manual of the American Psychological Association (APA), Seventh Edition, ISBN 978-1-4338-3215-4, copies of which may be ordered online. References in the Abstract should be avoided, but if essential, then cite the author(s) and year(s). Unpublished results and personal communications are not recommended in the reference list but may be mentioned in the text. If these references are included in the reference list, they should follow the standard reference style of the journal and should include a substitution of the publication date with either ‘Unpublished results’ or ‘Personal communication’. The citation of a reference as ‘in press’ implies that the item has been accepted for publication. 
+
+An APA in-text citation includes only three items: the last name(s) of the author(s), the year the source was published, and sometimes the page or location of the information. More than one reference from the same author(s) in the same year must be identified by the letters ‘a’, ‘b’, ‘c’, etc., placed after the year of publication. The following paragraph shows examples of APA style of citations.
+
+Here is an example citation when you want an author name like \textcite{collins2011a} to appear in the text. And here's how to do a parenthetic citation when you want to mention a reference at the end of a sentence or part of a sentence \parencite{collins2013}. It is possible to cite multiple references at the same time \parencite{collins2011b,collins2016,lunn2007a,lunn2007b,ross2006,shannon1948}.
+
+The followings are examples of \verb+\textcite{...}+: \textcite{rahman2019centroidb}, \textcite{krizhevsky2012imagenet, horvath2018dna}, and \textcite{lecun2015deep, zhang2018fine, ravi2016deep}. Another example of \verb+\parencite{...}+: \parencite{bahdanau2014neural,imboden2018cardiorespiratory,motiian2017unified,murphy2012machine,ji20123d}.
+
+\subsection{References}
+The Reference Section, also called the Reference List or Cited Works List, is a list of the full-text details of the in-text citations that have been used in the main text. It includes information such as the name of the author(s), the year the source was published, the full title of the source, and the URL or page range. The Reference Section allows the reader to find the text easily and can be considered as the long-hand format of the in-text citation. It is found at the end of the piece of writing. The works in a reference section should be arranged first alphabetically and then further sorted chronologically if necessary.
+
+\subsubsection{Web references}
+As a minimum, the full URL and the date when the reference was last accessed should be given. Any further information, if known (DOI, author names, dates, reference to a source publication, etc.), should also be given. Web references can be listed separately (e.g., after the reference list) under a different heading if desired or can be included in the reference list. With standard numerical .bst files, only numerical citations are possible. With an author-year .bst file, both numerical and author-year citations are possible. 
+
+\subsubsection{Examples of reference style}
+You can find information about the examples of APA-style references to various sources at the following site:\\
+\url{https://apastyle.apa.org/style-grammar-guidelines/references/examples}.
+
+
+%--- Section ---%
+\section{Conclusions}
+Some conclusions here.
+
+%-------------------------------------------
+% Acknowledgement Sections
+%-------------------------------------------
+
+%--- Mandatory Section ---%
+\section*{Conflicts of Interest} 
+The authors must declare conflicts of interest or state “The authors declare no conflict of interest.” Authors must identify and declare any personal circumstances or interests that may be perceived as inappropriately influencing the representation or interpretation of reported research results. A detailed definition of conflicts of interest is available at the following site: \url{https://academic.oup.com/journals/pages/authors/preparing_your_manuscript/ethics#conflict}.
+
+%--- Mandatory Section ---%
+\section*{Author Contributions}
+The authors must specify the individual contributions of all authors, identified by full names, according to NISO CrediT (Contributer Roles Taxonomy) described at the following site: \url{https://credit.niso.org/}. An example statement is as follows:
+
+\noindent\textbf{Kunwoo Lee}: Conceptualization, Methodology, Software. \textbf{Shuming Gao}: Data curation, Writing—original draft. \textbf{Sang Hun Lee}: Visualization, Investigation. \textbf{Jami J. Shah}: Supervision. \textbf{Hiromasa Suzuki}: Software, Validation. \textbf{Myung-Il Roh}: Writing—review \& editing.
+
+%--- Section ---%
+\section*{Funding}
+Cite all funding for your research, providing the grant number and the funder name. An example statement is as follows: This work is supported in part by funds from the National Science Foundation (NSF: \# 1636933 and \# 1920920). 
+
+If the funder is listed in the Crossref funder registry (\url{https://www.crossref.org/services/funder-registry/}), the funder name should appear exactly as it does in that database. Where grants were received by specific members of the author group, they should be identified by initials. 
+
+More information on funding agency requirements is available at  \url{https://academic.oup.com/pages/open-research/open-access/complying-with-funder-policies}.
+
+%--- Section ---%
+\section*{Data Availability}
+The data availability statement should provide information on where and under what conditions the data directly supporting the publication can be accessed. Sample data availability statements are available at the following site: \url{https://academic.oup.com/pages/open-research/research-data#Data%20Availability%20Statements}.
+
+%--- Section ---%
+\section*{Acknowledgments}
+The authors thank those people or institutions that have helped you in the preparation of the manuscript. 
+
+
+%-------------------------------------------
+% References
+%-------------------------------------------
+
+% Print bibliography
+\printbibliography
+
+
+
+
+%-------------------------------------------
+% Appendix
+%-------------------------------------------
+% Activate the appendix in the doc
+% from here on sections are numerated with capital letters 
+%\appendix
+
+% Change equation numbering format to be sequential within sections in the appendix
+\renewcommand\theequation{\Alph{section}\arabic{equation}} % Redefine equation numbering format
+\counterwithin*{equation}{section} % Number equations within sections
+\renewcommand\thefigure{\Alph{section}\arabic{figure}} % Redefine equation numbering format
+\counterwithin*{figure}{section} % Number equations within sections
+\renewcommand\thetable{\Alph{section}\arabic{table}} % Redefine equation numbering format
+\counterwithin*{table}{section} % Number equations within sections
+
+
+
+\begin{appendices}
+
+
+%--- For single section ---%
+%\section*{Appendix}
+
+%--- For multiple sections ---%
+% Appendix formatting
+\renewcommand{\thesection}{Appendix \Alph{section}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+
+%--- Section ---%
+\section{Section Title of First Appendix}
+Appendices are used for supplementary material that is relevant to the main text but not essential for inclusion in the text itself—for example, questionnaires, interview transcripts, extended data tables, or equipment descriptions.
+\begin{itemize}
+\item If there is only one appendix, label it as “Appendix”; if there are multiple appendices, label them as “Appendix A,” “Appendix B,” and so on, arranging them in the order they appear in the paper. 
+\item All appendices must be referenced in the main text, and only items that enhance the reader’s understanding or support your argument should be included.
+\item Tables and figures in an appendix should be labeled separately (e.g., Table \ref{tab_a1}, Figure \ref{fig:cat2}).
+\end{itemize}
+
+%--- Subsection ---%
+\subsection{Fist subsection title of first appendix}
+As shown in Equation \ref{eq_a1}, the section number is inserted in the equation number.
+\lipsum[11]
+
+\begin{equation}
+Y_\infty = \left( \frac{m}{\textrm{GeV}} \right)^{-3}
+    \left[ 1 + \frac{3 \ln(m/\textrm{GeV})}{15}
+    + \frac{\ln(c_2/5)}{15} \right]
+\label{eq_a1}
+\end{equation}
+
+%--- Subsection ---%
+\subsection{Second subsection title of first appendix}
+As shown in Table \ref{tab_a1}, the section number is inserted in the table number.
+
+\begin{table}[!ht]
+\caption{Sample table with three parts and five columns\label{tab_a1}}
+\begin{threeparttable}
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lllll@{\extracolsep\fill}}
+\toprule
+column 1 & column 2 & column 3 & column 4 & column 5\\
+\midrule
+row 1 & data 0 & data 1 & data 2 & data 3 \\
+row 2 & data 4 & data 5 & data 6 & data 7 \\
+row 3 & data 8 & data 9 & data 10 & data 11\\
+\bottomrule
+\end{tabular*}
+\end{threeparttable}
+\end{table}
+
+%--- Subsubsection ---%
+\subsubsection {Subsubsection title of first appendix}
+\lipsum[12]
+
+
+%--- Section ---%
+\section{Section Title of Second Appendix}
+
+As shown in Figure \ref{fig:cat2}, the section number is inserted in the figure number.
+\lipsum[13]
+
+% figure b1
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/cat_momo_2.jpg}
+\caption{\label{fig:cat2}This cat picture is located at the 'figures' folder.}
+\end{figure}
+
+\lipsum[14]
+
+\subsection{Appendix subsection title here}
+\lipsum[15]
+
+\end{appendices}
+
+\end{document}
